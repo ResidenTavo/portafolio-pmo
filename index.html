@@ -141,8 +141,28 @@ section.alt { background: var(--fondo2); border-block: 1px solid var(--linea); }
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: #fff; border: 1px solid var(--linea); flex-wrap: wrap; }
 .tabs button { background: transparent; border: none; color: var(--suave); padding: 8px 14px; border-radius: 7px; font: 600 13px var(--cuerpo); cursor: pointer; transition: color .2s ease, background .2s ease; }
 .tabs button[aria-selected='true'] { background: var(--azul); color: #fff; }
-.panelDemo { padding: 24px; overflow-x: auto; min-height: 420px; }
-.panelDemo[hidden] { display: none; }
+.vista { margin: 0; background: var(--fondo2); }
+.vista[hidden] { display: none; }
+.vista img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@media (max-width: 620px) { .consola-barra .mono { display: none; } .tabs button { padding: 7px 10px; font-size: 12px; } }
+.acceso { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; margin-top: 56px; padding: 36px; border: 1px solid var(--linea); border-radius: 18px; background: var(--azul-claro); }
+@media (max-width: 860px) { .acceso { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; } }
+.acceso h3 { font-size: 26px; letter-spacing: -.02em; margin: 10px 0 10px; }
+.acceso p { color: var(--suave); margin: 0; }
+.acceso form { display: grid; gap: 14px; }
+.acceso .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .acceso .campos { grid-template-columns: 1fr; } }
+.acceso label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--tinta); }
+.acceso .opc { font-weight: 400; color: var(--tenue); }
+.acceso input, .acceso textarea { font: 15px var(--cuerpo); color: var(--tinta); padding: 11px 13px; border: 1px solid var(--linea2); border-radius: 10px; background: #fff; resize: vertical; transition: border-color .2s ease, box-shadow .2s ease; }
+.acceso input:focus, .acceso textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.acceso input[aria-invalid='true'] { border-color: var(--rosa); }
+.acceso .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.acceso .enviar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.acceso .estado { font-size: 14px; color: var(--suave); }
+.acceso .estado.ok { color: var(--menta); font-weight: 600; }
+.acceso .estado.error { color: var(--rosa); }
+.acceso button[disabled] { opacity: .6; cursor: wait; }
 .nota { color: var(--tenue); font-size: 13px; margin: 14px 0 0; }
 table.t { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
 table.t th { text-align: left; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); padding: 10px; border-bottom: 1px solid var(--linea); }
@@ -268,7 +288,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h1 class="rev" style="--d:80ms">Estrategia en <span class="serif">órbita</span></h1>
       <p class="lead rev" style="--d:160ms">Pongo cada proyecto en la trayectoria correcta. Diseñé <b>Orbit</b>, un tracker de portafolio que conecta priorización, ejecución, costos y documentación en una sola fuente de verdad para la alta dirección.</p>
       <div class="acciones rev" style="--d:240ms">
-        <a href="https://orbit-demo-dun.vercel.app/login" class="btn luz" target="_blank" rel="noopener">Ver Orbit en acción <span class="flecha" aria-hidden="true">→</span></a>
+        <a href="#demo" class="btn luz">Ver Orbit en acción <span class="flecha" aria-hidden="true">→</span></a>
         <a href="#perfil" class="btn">Quién está detrás</a>
       </div>
       <div class="datos-hero rev" style="--d:320ms">
@@ -336,28 +356,46 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="capitulo rev">
       <div class="num">03 / 05</div>
       <div><h2>Un portafolio <span class="serif">bajo control</span></h2>
-      <p>Explora <b>Andes Digital Group</b>, una empresa ficticia con 12 proyectos tecnológicos. Todos los nombres, fechas y montos son de demostración.</p></div>
+      <p>Así se ve Orbit por dentro, con un portafolio ficticio de 12 proyectos tecnológicos. Todos los nombres, fechas y montos son de demostración.</p></div>
     </div>
     <div class="consola rev">
       <div class="consola-barra">
-        <span class="mono">orbit · andes digital group · corte <b id="corteTxt"></b></span>
-        <div class="tabs" role="tablist" aria-label="Vistas de la demo">
-          <button role="tab" aria-selected="true" aria-controls="v-port" id="t-port">Portafolio</button>
+        <span class="mono">orbit · vistas de la herramienta</span>
+        <div class="tabs" role="tablist" aria-label="Vistas de Orbit">
+          <button role="tab" aria-selected="true" aria-controls="v-inicio" id="t-inicio">Inicio</button>
           <button role="tab" aria-selected="false" aria-controls="v-prio" id="t-prio">Priorización</button>
-          <button role="tab" aria-selected="false" aria-controls="v-gantt" id="t-gantt">Cronograma</button>
-          <button role="tab" aria-selected="false" aria-controls="v-horas" id="t-horas">Carga</button>
+          <button role="tab" aria-selected="false" aria-controls="v-tareas" id="t-tareas">Mis tareas</button>
+          <button role="tab" aria-selected="false" aria-controls="v-bitacora" id="t-bitacora">Bitácora</button>
         </div>
       </div>
-      <div class="panelDemo" role="tabpanel" id="v-port" aria-labelledby="t-port"></div>
-      <div class="panelDemo" role="tabpanel" id="v-prio" aria-labelledby="t-prio" hidden></div>
-      <div class="panelDemo" role="tabpanel" id="v-gantt" aria-labelledby="t-gantt" hidden></div>
-      <div class="panelDemo" role="tabpanel" id="v-horas" aria-labelledby="t-horas" hidden></div>
+      <figure class="vista" role="tabpanel" id="v-inicio" aria-labelledby="t-inicio"><img src="vistas/inicio.jpg" alt="Orbit: resumen ejecutivo del portafolio con avance planificado vs. real" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-prio" aria-labelledby="t-prio" hidden><img src="vistas/priorizacion.jpg" alt="Orbit: portafolio priorizado con puntaje y nivel de prioridad" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-tareas" aria-labelledby="t-tareas" hidden><img src="vistas/mis-tareas.jpg" alt="Orbit: tablero personal con proyectos, próximas tareas y calendario" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-bitacora" aria-labelledby="t-bitacora" hidden><img src="vistas/bitacora.jpg" alt="Orbit: bitácora general con situaciones, acuerdos y alertas" width="1800" height="1080" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="acciones rev" style="justify-content:center;margin-top:28px">
-      <a href="https://orbit-demo-dun.vercel.app/login" class="btn luz" target="_blank" rel="noopener">Entrar a la demo en vivo <span class="flecha" aria-hidden="true">→</span></a>
+    <p class="nota" style="text-align:center">Capturas con datos ficticios. La herramienta real funciona sobre una base de datos con seguridad por roles.</p>
+
+    <div class="acceso rev" id="acceso">
+      <div>
+        <div class="mono">Acceso a la demo</div>
+        <h3>¿Quieres recorrer Orbit en vivo?</h3>
+        <p>Déjame tus datos y te contacto para darte un acceso guiado a la demo.</p>
+      </div>
+      <form id="formAcceso" novalidate>
+        <div class="campos">
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+          <label>Empresa<input name="empresa" autocomplete="organization"></label>
+          <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+        </div>
+        <label><span>¿Para qué te interesa Orbit? <span class="opc">(opcional)</span></span><textarea name="mensaje" rows="3"></textarea></label>
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="enviar">
+          <button type="submit" class="btn luz">Solicitar acceso <span class="flecha" aria-hidden="true">→</span></button>
+          <span class="estado" role="status" aria-live="polite"></span>
+        </div>
+      </form>
     </div>
-    <p class="nota" style="text-align:center">En la pantalla de ingreso, pulsa <b>«Explorar la demo como invitado»</b>: acceso de solo lectura, sin registrarte.</p>
-    <p class="nota" style="text-align:center">Datos ficticios con fines demostrativos. La herramienta real funciona sobre una base de datos con seguridad por roles.</p>
   </div>
 </section>
 
@@ -428,43 +466,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </footer>
 
 <script>
-/* =====================================================================
-   DATOS DE DEMOSTRACIÓN — edita aquí nombres, fechas y montos.
-   Todo es ficticio: empresa "Andes Digital Group".
-   ===================================================================== */
-const DATOS = {
-  corte: '2027-03-15',
-  proyectos: [
-    { cod: 'ADG-101', nombre: 'Plataforma Omnicanal de Pedidos', gerencia: 'Comercial', estado: 'En curso', inicio: '2026-11-03', fin: '2027-06-30', plan: 58, real: 52, inversion: 420000, impacto: 9, esfuerzo: 8, lider: 'Valeria Quispe' },
-    { cod: 'ADG-102', nombre: 'Automatización RPA de Conciliaciones', gerencia: 'Finanzas', estado: 'En curso', inicio: '2026-12-01', fin: '2027-04-15', plan: 72, real: 78, inversion: 95000, impacto: 7, esfuerzo: 3, lider: 'Diego Salas' },
-    { cod: 'ADG-103', nombre: 'Data Lake Comercial y BI en Tiempo Real', gerencia: 'Tecnología', estado: 'En curso', inicio: '2026-10-15', fin: '2027-07-31', plan: 49, real: 38, inversion: 310000, impacto: 9, esfuerzo: 7, lider: 'Andrea Lazo' },
-    { cod: 'ADG-104', nombre: 'App de Fuerza de Ventas', gerencia: 'Comercial', estado: 'En riesgo', inicio: '2026-11-17', fin: '2027-05-29', plan: 61, real: 44, inversion: 180000, impacto: 8, esfuerzo: 6, lider: 'Renato Ibáñez' },
-    { cod: 'ADG-105', nombre: 'Migración del ERP a la Nube', gerencia: 'Tecnología', estado: 'En curso', inicio: '2026-09-01', fin: '2027-09-30', plan: 41, real: 40, inversion: 650000, impacto: 10, esfuerzo: 10, lider: 'Carla Montes' },
-    { cod: 'ADG-106', nombre: 'Asistente de Atención con IA', gerencia: 'Experiencia del Cliente', estado: 'En curso', inicio: '2027-01-11', fin: '2027-06-15', plan: 35, real: 39, inversion: 120000, impacto: 8, esfuerzo: 4, lider: 'Luis Aguirre' },
-    { cod: 'ADG-107', nombre: 'Portal de Autogestión de Proveedores', gerencia: 'Logística', estado: 'Finalizado', inicio: '2026-07-01', fin: '2027-01-29', plan: 100, real: 100, inversion: 85000, impacto: 6, esfuerzo: 4, lider: 'Sofía Paredes' },
-    { cod: 'ADG-108', nombre: 'Ciberseguridad Zero Trust', gerencia: 'Tecnología', estado: 'En curso', inicio: '2026-12-07', fin: '2027-08-27', plan: 33, real: 30, inversion: 240000, impacto: 9, esfuerzo: 7, lider: 'Martín Rojas' },
-    { cod: 'ADG-109', nombre: 'Motor de Precios Dinámicos', gerencia: 'Comercial', estado: 'No iniciado', inicio: '2027-04-05', fin: '2027-10-29', plan: 0, real: 0, inversion: 140000, impacto: 8, esfuerzo: 5, lider: 'Paula Chávez' },
-    { cod: 'ADG-110', nombre: 'Trazabilidad Logística con IoT', gerencia: 'Logística', estado: 'En riesgo', inicio: '2026-10-20', fin: '2027-05-14', plan: 66, real: 51, inversion: 210000, impacto: 7, esfuerzo: 8, lider: 'Jorge Vidal' },
-    { cod: 'ADG-111', nombre: 'Firma Digital de Contratos', gerencia: 'Legal', estado: 'En curso', inicio: '2027-01-18', fin: '2027-04-30', plan: 55, real: 60, inversion: 45000, impacto: 5, esfuerzo: 2, lider: 'Natalia Huamán' },
-    { cod: 'ADG-112', nombre: 'Gestión Documental Inteligente', gerencia: 'Operaciones', estado: 'En pausa', inicio: '2026-11-02', fin: '2027-06-30', plan: 47, real: 29, inversion: 70000, impacto: 4, esfuerzo: 5, lider: 'Iván Soto' },
-  ],
-  // Cruces del cronograma con el calendario (vacaciones, feriados, descansos)
-  cruces: {
-    'ADG-103': ['Vacaciones', '2027-03-08', 'Andrea Lazo · 8 – 12 mar 2027 · 5 días hábiles'],
-    'ADG-111': ['Feriado', '2027-04-01', 'Jueves Santo · 1 abr 2027'],
-    'ADG-104': ['Descanso médico', '2027-02-15', 'Renato Ibáñez · 15 – 17 feb 2027 · 3 días hábiles'],
-  },
-  // Carga de horas por día hábil (4 semanas) de un equipo ficticio
-  recursos: [
-    { nombre: 'Valeria Quispe', rol: 'Arquitecta de Soluciones', horas: [6,6,6,6,6, 8,8,10,10,10, 8,8,8,8,8, 6,6,6,6,6] },
-    { nombre: 'Andrea Lazo', rol: 'Ingeniera de Datos', horas: [8,8,8,8,8, 8,8,8,8,8, 0,0,0,0,0, 8,8,8,8,8], vacaciones: [10, 14] },
-    { nombre: 'Diego Salas', rol: 'Desarrollador RPA', horas: [4,4,4,4,4, 6,6,6,6,6, 6,6,6,6,6, 4,4,4,4,4] },
-    { nombre: 'Renato Ibáñez', rol: 'Desarrollador Mobile', horas: [10,10,10,8,8, 10,10,12,12,10, 8,8,8,8,8, 8,8,8,8,8] },
-    { nombre: 'Luis Aguirre', rol: 'Especialista en IA', horas: [2,2,4,4,4, 4,4,4,6,6, 6,6,6,6,6, 6,6,6,6,6] },
-    { nombre: 'Martín Rojas', rol: 'Analista de Ciberseguridad', horas: [6,6,6,6,6, 6,6,6,6,6, 6,6,6,6,6, 8,8,8,8,8] },
-  ],
-};
-
 // Módulos: [maqueta, color, título, pregunta que responde, puntos, ancho]
 const MODULOS = [
   ['inicio', '#2563EB', 'Inicio ejecutivo', 'La foto en diez segundos', ['KPIs de avance, desviación e inversión', 'Cierre mensual plan vs. declarado'], true],
@@ -499,11 +500,6 @@ const CICLO = [
 
 /* ===================================================================== */
 const $ = (s) => document.querySelector(s);
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
-const fecha = (iso) => { const [a, m, d] = iso.split('-'); return `${+d} ${MES[m - 1]} ${a}`; };
-const ESTADO = { 'En curso': '#2563EB', 'En riesgo': '#E11D48', 'Finalizado': '#059669', 'No iniciado': '#64748B', 'En pausa': '#D97706' };
-const pill = (e) => `<span class="pill" style="color:${ESTADO[e]};background:${ESTADO[e]}14">${e}</span>`;
-const P = DATOS.proyectos;
 
 /* ---------- Maquetas isométricas (SVG) ---------- */
 const COS = Math.cos(Math.PI / 6), SIN = Math.sin(Math.PI / 6);
@@ -547,7 +543,6 @@ $('#franja').innerHTML = [...lemas, ...lemas].map((t) => `<span>${t}</span>`).jo
 $('#bento').innerHTML = MODULOS.map(([t, c, h, q, l, ancho], i) => `<article class="modulo rev${ancho ? ' ancho' : ''}" style="--acento:${c};--d:${(i % 3) * 60}ms">${maqueta(t, c)}<span class="mono">${String(i + 1).padStart(2, '0')} · ${q}</span><h3>${h}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('#impactoGrid').innerHTML = IMPACTO.map(([n, t, d], i) => `<div class="rev" style="--d:${(i % 3) * 70}ms"><strong>${n}</strong><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('#ciclo').innerHTML = CICLO.map(([c, n, t, l]) => `<div class="fase" style="--c:${c}"><div class="mono">${n}</div><h3>${t}</h3><ul>${l.map(([x, k]) => `<li>${x}<span>${k}</span></li>`).join('')}</ul></div>`).join('');
-$('#corteTxt').textContent = fecha(DATOS.corte);
 $('#anio').textContent = new Date().getFullYear();
 
 // Pila de hojas de cálculo desordenadas, en perspectiva
@@ -558,55 +553,38 @@ $('#anio').textContent = new Date().getFullYear();
 })();
 
 /* ---------- Demo ---------- */
-$('#v-port').innerHTML = `<table class="t"><thead><tr><th>Código</th><th>Proyecto</th><th>Gerencia</th><th>Estado</th><th>Plan vs. real</th><th>Desv.</th><th>Fin</th><th>Inversión</th></tr></thead><tbody>${P.map((p) => {
-  const d = p.real - p.plan;
-  return `<tr><td class="cod">${p.cod}</td><td><b style="font-weight:600">${p.nombre}</b><div style="color:var(--tenue);font-size:12.5px">Líder · ${p.lider}</div></td><td>${p.gerencia}</td><td>${pill(p.estado)}</td>
-  <td><div class="dobles"><span class="barra"><i style="width:${p.plan}%;background:#BFD0F7"></i></span><span class="barra"><i style="width:${p.real}%;background:#2563EB"></i></span><small class="mono" style="font-size:10px;letter-spacing:.06em">${p.plan}% plan · ${p.real}% real</small></div></td>
-  <td class="desv" style="color:${d < -9 ? 'var(--rosa)' : d < 0 ? 'var(--ambar)' : 'var(--menta)'}">${d > 0 ? '+' : ''}${d}%</td><td style="white-space:nowrap">${fecha(p.fin)}</td><td style="font:500 12.5px var(--mono);white-space:nowrap">US$ ${p.inversion.toLocaleString('es-PE')}</td></tr>`;
-}).join('')}</tbody></table>`;
-
-(() => {
-  const W = 640, H = 400, x = (e) => 70 + ((e - 1) / 9) * (W - 140), y = (i) => H - 60 - ((i - 1) / 9) * (H - 110);
-  const puntaje = (p) => +(p.impacto * 0.7 + (11 - p.esfuerzo) * 0.3).toFixed(1);
-  const rank = [...P].sort((a, b) => puntaje(b) - puntaje(a));
-  const mx = 70 + (W - 140) / 2, my = 50 + (H - 110) / 2;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Matriz de impacto y esfuerzo de los 12 proyectos">
-    <rect x="70" y="50" width="${mx - 70}" height="${my - 50}" fill="rgba(5,150,105,.06)" rx="8"/>
-    <line x1="${mx}" y1="40" x2="${mx}" y2="${H - 50}" stroke="#D5D9E2" stroke-dasharray="3 5"/><line x1="60" y1="${my}" x2="${W - 60}" y2="${my}" stroke="#D5D9E2" stroke-dasharray="3 5"/>
-    <g font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2"><text x="82" y="70" fill="#059669">QUICK WINS</text><text x="${W - 72}" y="70" fill="#2563EB" text-anchor="end">ESTRATÉGICOS</text><text x="82" y="${H - 66}" fill="#64748B">RELLENO</text><text x="${W - 72}" y="${H - 66}" fill="#E11D48" text-anchor="end">REEVALUAR</text><text x="${W / 2}" y="${H - 18}" fill="#64748B" text-anchor="middle">ESFUERZO →</text><text x="22" y="${H / 2}" fill="#64748B" transform="rotate(-90 22 ${H / 2})" text-anchor="middle">IMPACTO →</text></g>`;
-  for (const p of P) { const R = Math.min(24, 9 + p.inversion / 50000), c = ESTADO[p.estado], cx = x(p.esfuerzo), cy = y(p.impacto); svg += `<g><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="1.4"/><text x="${cx}" y="${cy + 4}" fill="#0F172A" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">${p.cod.slice(4)}</text><title>${p.cod} · ${p.nombre} — puntaje ${puntaje(p)}</title></g>`; }
-  $('#v-prio').innerHTML = `<div class="matriz"><div>${svg}</svg></div><div class="ranking"><span class="mono" style="margin-bottom:6px">Ranking · impacto 70 % · esfuerzo 30 %</span>${rank.slice(0, 6).map((p, i) => `<div><b>${i + 1}</b><span>${p.nombre}</span><span>${puntaje(p)}</span></div>`).join('')}<span class="nota" style="margin:0">El tamaño de cada círculo es la inversión.</span></div></div>`;
-})();
-
-(() => {
-  const ini = Date.parse('2026-07-01'), fin = Date.parse('2027-10-31'), pos = (iso) => Math.min(100, Math.max(0, ((Date.parse(iso) - ini) / (fin - ini)) * 100));
-  const meses = []; for (let d = new Date(ini); d <= fin; d.setMonth(d.getMonth() + 1)) meses.push(MES[d.getMonth()] + (d.getMonth() === 0 ? ' ' + String(d.getFullYear()).slice(2) : ''));
-  $('#v-gantt').innerHTML = `<div class="gantt"><div class="gmeses"><div></div><div>${meses.map((m) => `<span>${m}</span>`).join('')}</div></div>${P.map((p, i) => {
-    const a = pos(p.inicio), w = pos(p.fin) - a, c = DATOS.cruces[p.cod];
-    return `<div class="gfila"><div class="gn"><span class="cod">${p.cod}</span>&nbsp; ${p.nombre}</div><div class="gpista">
-      <div class="gbar plan" style="left:${a}%;width:${w}%"></div><div class="gbar real" style="left:${a}%;width:${(w * p.real) / 100}%"></div>
-      ${i === 0 ? `<div class="gcorte" style="left:${pos(DATOS.corte)}%;height:${P.length * 40}px"><span>Corte · ${fecha(DATOS.corte)}</span></div>` : ''}
-      ${c ? `<button type="button" class="cruce" style="left:${pos(c[1])}%" aria-label="${c[0]}: ${c[2]}"><span class="globo" role="tooltip"><small>${c[0]}</small>${c[2]}</span></button>` : ''}</div></div>`;
-  }).join('')}</div><p class="nota">Barra clara: plan · barra azul: avance real · línea ámbar: fecha de corte · círculos ámbar: cruces con vacaciones, feriados o descansos (pasa el cursor).</p>`;
-})();
-
-(() => {
-  const tono = (h) => !h ? ['#F1F5F9', 'var(--tenue)'] : h > 8 ? ['rgba(225,29,72,.14)', '#BE123C'] : h >= 8 ? ['rgba(37,99,235,.24)', '#1E3A8A'] : h >= 6 ? ['rgba(37,99,235,.14)', '#1E40AF'] : ['rgba(37,99,235,.06)', '#3B82F6'];
-  const dias = Array.from({ length: 20 }, (_, i) => ['L', 'M', 'M', 'J', 'V'][i % 5]);
-  let html = `<div class="calor"><div class="cf"><span class="cab" style="text-align:left">Recurso</span><span class="cab">Total</span>${dias.map((d, i) => `<span class="cab">${d}<br>${i + 1}</span>`).join('')}</div>`;
-  for (const r of DATOS.recursos) {
-    const tot = r.horas.reduce((s, h) => s + h, 0), picos = r.horas.filter((h) => h > 8).length;
-    html += `<div class="cf"><span><b style="font-weight:600">${r.nombre}</b><br><small style="color:${picos ? 'var(--rosa)' : 'var(--tenue)'}">${picos ? picos + ' días sobre 8 h' : r.rol}</small></span><span style="text-align:center;font-weight:700">${tot} h</span>${r.horas.map((h, i) => {
-      const vac = r.vacaciones && i >= r.vacaciones[0] && i <= r.vacaciones[1]; const [bg, c] = tono(h);
-      return vac ? `<span class="cel vac" title="Vacaciones">VAC</span>` : `<span class="cel" style="background:${bg};color:${c}" title="${h} h">${h || ''}</span>`;
-    }).join('')}</div>`;
-  }
-  $('#v-horas').innerHTML = html + '</div><p class="nota">Horas por día hábil según la dedicación de cada actividad (A 2 h · B 4 h · C 6 h · D 8 h). En rosa, los días con sobrecarga; rayado ámbar, vacaciones.</p>';
-})();
 
 document.querySelectorAll('[role=tab]').forEach((t) => t.addEventListener('click', () => {
   document.querySelectorAll('[role=tab]').forEach((x) => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
 }));
+document.querySelectorAll('.vista').forEach((v) => v.addEventListener('contextmenu', (e) => e.preventDefault()));
+
+// Solicitud de acceso a la demo: llega por correo vía FormSubmit
+(() => {
+  const form = $('#formAcceso'), estado = form.querySelector('.estado'), boton = form.querySelector('button');
+  const decir = (txt, clase = '') => { estado.textContent = txt; estado.className = 'estado ' + clase; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nombre = form.nombre, correo = form.correo;
+    nombre.setAttribute('aria-invalid', !nombre.value.trim());
+    correo.setAttribute('aria-invalid', !correo.checkValidity() || !correo.value.trim());
+    if (!nombre.value.trim() || !correo.value.trim() || !correo.checkValidity()) { decir('Escribe tu nombre y un correo válido.', 'error'); return; }
+    if (form._honey.value) return;
+    boton.disabled = true; decir('Enviando…');
+    try {
+      const datos = Object.fromEntries(new FormData(form));
+      delete datos._honey;
+      const r = await fetch('https://formsubmit.co/ajax/gustavocopara@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...datos, _subject: 'Orbit · solicitud de acceso a la demo', _template: 'table' }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); decir('¡Gracias! Te escribiré pronto con tu acceso.', 'ok');
+    } catch (err) {
+      decir('No se pudo enviar. Escríbeme a gustavocopara@gmail.com.', 'error');
+    } finally { boton.disabled = false; }
+  });
+})();
 
 // Aparición al hacer scroll y navegación con borde
 const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('on'), obs.unobserve(e.target))), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
