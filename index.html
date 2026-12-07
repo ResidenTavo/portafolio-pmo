@@ -12,6 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 <style>
 :root {
   --fondo: #FFFFFF; --fondo2: #F7F8FB; --tinta: #0F172A; --suave: #475569; --tenue: #64748B;
@@ -72,7 +78,10 @@ nav.top ul a:hover { color: var(--azul); }
 .datos-hero .mono { font-size: 11px; display: block; }
 @media (max-width: 560px) { .datos-hero { gap: 22px; } .datos-hero strong { font-size: 28px; } }
 @media (max-width: 480px) { nav.top .btn { padding: 9px 14px; font-size: 13px; } .marca small { display: none; } }
+.hero-arte { position: relative; aspect-ratio: 1; }
 .hero-arte svg { width: 100%; height: auto; display: block; }
+#escena { position: absolute; inset: -12%; width: 124%; height: 124%; display: block; }
+.con3d .hero-arte svg { visibility: hidden; }
 .hero-arte .gira { transform-origin: 250px 250px; animation: girar 60s linear infinite; }
 .hero-arte .gira2 { transform-origin: 250px 250px; animation: girar 90s linear infinite reverse; }
 @keyframes girar { to { transform: rotate(360deg); } }
@@ -269,6 +278,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
     </div>
     <div class="hero-arte rev" style="--d:200ms" aria-hidden="true">
+      <canvas id="escena"></canvas>
       <svg viewBox="0 0 500 500">
         <circle cx="250" cy="250" r="230" fill="none" stroke="#D5D9E2" stroke-dasharray="2 6"/>
         <g class="gira2">
@@ -603,6 +613,100 @@ const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting 
 document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
 const nav = $('#nav');
 addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > 40), { passive: true });
+</script>
+<script type="module">
+/* ---------- Escena 3D del hero (versión clara): núcleo de cristal, 5 anillos (fases) y 12 satélites (proyectos) ---------- */
+const canvas = document.getElementById('escena');
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (canvas.clientWidth > 0) try {
+  const THREE = await import('three');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0xffffff, 0);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
+  camera.position.set(0, 0.8, 14.5);
+  camera.lookAt(0, 0, 0);
+  const sistema = new THREE.Group();
+  scene.add(sistema);
+
+  // Núcleo: cristal facetado iridiscente
+  const nucleo = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.25, 1),
+    new THREE.MeshPhysicalMaterial({ color: 0x3a3fc8, metalness: 0.35, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [200, 900], envMapIntensity: 1.1, flatShading: true }),
+  );
+  sistema.add(nucleo);
+  const red = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.62, 1)), new THREE.LineBasicMaterial({ color: 0x0891b2, transparent: true, opacity: 0.35 }));
+  sistema.add(red);
+
+  // Anillos (5 fases) y satélites (12 proyectos, color según su estado)
+  const COLORES = [0x7c3aed, 0x2563eb, 0x0891b2, 0x059669, 0xd97706];
+  const ESTADOS = [0x2563eb, 0x2563eb, 0x2563eb, 0xe11d48, 0x2563eb, 0x2563eb, 0x059669, 0x2563eb, 0x64748b, 0xe11d48, 0x2563eb, 0xd97706];
+  const orbitas = [];
+  for (let i = 0; i < 5; i++) {
+    const radio = 2.15 + i * 0.52;
+    const pivote = new THREE.Group();
+    pivote.rotation.set(1.22 + (i - 2) * 0.13, (i * 0.7) % 3, (i - 2) * 0.17);
+    pivote.add(new THREE.Mesh(new THREE.TorusGeometry(radio, i === 2 ? 0.016 : 0.01, 8, 280), new THREE.MeshBasicMaterial({ color: COLORES[i], transparent: true, opacity: 0.65 })));
+    const marcas = new THREE.BufferGeometry(), pos = [];
+    for (let k = 0; k < 90; k++) { const a = (k / 90) * Math.PI * 2; pos.push(Math.cos(a) * radio, Math.sin(a) * radio, 0); }
+    marcas.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    pivote.add(new THREE.Points(marcas, new THREE.PointsMaterial({ color: COLORES[i], size: 0.035, transparent: true, opacity: 0.6 })));
+    const giro = new THREE.Group(); pivote.add(giro);
+    sistema.add(pivote);
+    orbitas.push({ giro, vel: 0.05 + (4 - i) * 0.025, radio });
+  }
+  ESTADOS.forEach((c, j) => {
+    const o = orbitas[j % 5], a = j * 2.4, t = 0.08 + (j % 3) * 0.03;
+    const sat = new THREE.Mesh(new THREE.SphereGeometry(t, 24, 24), new THREE.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.1 }));
+    sat.position.set(Math.cos(a) * o.radio, Math.sin(a) * o.radio, 0);
+    sat.add(new THREE.Mesh(new THREE.SphereGeometry(t * 2.4, 16, 16), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.12, depthWrite: false })));
+    o.giro.add(sat);
+  });
+
+  // Cinturón de polvo
+  const g = new THREE.BufferGeometry(), n = 1800, p = new Float32Array(n * 3);
+  for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, r = 2.6 + Math.random() * 2.1; p.set([Math.cos(a) * r, (Math.random() - .5) * 0.2, Math.sin(a) * r], k * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const cinturon = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x7c8db5, size: 0.025, transparent: true, opacity: 0.45, depthWrite: false }));
+  cinturon.rotation.set(0.32, 0, -0.18);
+  sistema.add(cinturon);
+
+  const contra = new THREE.DirectionalLight(0x3be3ff, 1.6); contra.position.set(-5, 3, -4); scene.add(contra);
+  const calida = new THREE.DirectionalLight(0xffb547, 0.9); calida.position.set(5, -2, 4); scene.add(calida);
+
+  const ajustar = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  ajustar(); addEventListener('resize', ajustar);
+
+  // Sigue al puntero con inercia
+  const meta = { x: 0, y: 0 }, act = { x: 0, y: 0 };
+  addEventListener('pointermove', (e) => { meta.x = e.clientX / innerWidth - .5; meta.y = e.clientY / innerHeight - .5; }, { passive: true });
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  const reloj = new THREE.Clock();
+  const cuadro = (t) => {
+    act.x += (meta.x - act.x) * 0.045; act.y += (meta.y - act.y) * 0.045;
+    sistema.rotation.y = act.x * 0.5 + t * 0.06;
+    sistema.rotation.x = act.y * 0.3 + Math.sin(t * 0.3) * 0.04;
+    nucleo.rotation.set(t * 0.07, t * 0.18, 0); red.rotation.y = -t * 0.08;
+    orbitas.forEach((o) => { o.giro.rotation.z = t * o.vel; });
+    cinturon.rotation.y = t * 0.025;
+    renderer.render(scene, camera);
+  };
+  cuadro(reducir ? 4 : 0);
+  document.documentElement.classList.add('con3d');
+  if (!reducir) { const bucle = () => { requestAnimationFrame(bucle); if (visible && !document.hidden) cuadro(reloj.getElapsedTime()); }; bucle(); }
+} catch (err) {
+  console.warn('Escena 3D no disponible:', err);
+}
 </script>
 </body>
 </html>
