@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos · Gustavo Copara</title>
+<meta name="description" content="Proyectos y herramientas de gestión de Gustavo Copara, PMO estratégico: casos reales y demos que puedes recorrer.">
+<meta property="og:title" content="Proyectos · Gustavo Copara">
+<meta property="og:description" content="Herramientas y casos de gestión de portafolio, procesos y datos, con demos que puedes recorrer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portafolio-pmo.vercel.app/proyectos">
+<meta property="og:image" content="https://portafolio-pmo.vercel.app/og/portal.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a href="/" class="marca" aria-label="Gustavo Copara, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="mg" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9EA4FF"/><stop offset="1" stop-color="#3B3F9E"/></radialGradient></defs><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#0FB5D6" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="8" fill="url(#mg)"/><circle cx="35" cy="14" r="2.2" fill="#FFB547"/></svg>
+      <span>Gustavo Copara<small>PMO estratégico</small></span>
+    </a>
+    <ul>
+      <li><a href="/">Sobre mí</a></li>
+      <li><a href="/proyectos" aria-current="page">Proyectos</a></li>
+      <li><a href="/#trayectoria">Trayectoria</a></li>
+      <li><a href="/#formacion">Formación</a></li>
+    </ul>
+    <a href="/#contacto" class="btn">Conversemos</a>
+  </div>
+</nav>
+
+<header class="cabecera">
+  <div class="wrap">
+    <div class="miga rev"><a href="/">Gustavo Copara</a> / Proyectos</div>
+    <h1 class="rev" style="--d:80ms">Proyectos y <span class="serif">herramientas</span></h1>
+    <p class="rev" style="--d:160ms">Lo que he construido para gestionar portafolios, procesos y datos. Cada proyecto cuenta el problema, mi rol y el resultado.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="proyectos" id="galeria"></div>
+  </div>
+</section>
+
+<section id="contacto" class="cierre">
+  <div class="wrap rev">
+    <div class="mono">¿Siguiente misión?</div>
+    <h2>Pongamos tu portafolio <span class="serif">en órbita</span></h2>
+    <p>Si buscas un PMO que conecte la estrategia con la ejecución y la respalde con datos, conversemos.</p>
+    <div class="acciones">
+      <a class="btn luz" href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">Escríbeme en LinkedIn <span class="flecha" aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:gustavocopara@gmail.com">gustavocopara@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="anio"></span> Gustavo Copara · PMO estratégico</span><span><a href="/proyectos">Proyectos</a> · <a href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">LinkedIn</a></span></div>
+</footer>
+
+<script src="/proyectos/datos.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+$('#galeria').innerHTML = [...PROYECTOS.map(tarjetaProyecto), tarjetaProxima(PROYECTOS.length)].join('');
+$('#anio').textContent = new Date().getFullYear();
+const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('on'), obs.unobserve(e.target))), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > 40), { passive: true });
+</script>
+</body>
+</html>

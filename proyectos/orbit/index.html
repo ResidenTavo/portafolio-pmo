@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit · Proyecto de Gustavo Copara</title>
+<meta name="description" content="Orbit, el tracker de portafolio de proyectos que diseñó Gustavo Copara: priorización, ejecución, costos y documentación en una sola fuente de verdad.">
+<meta property="og:title" content="Orbit · Tracker de portafolio de proyectos">
+<meta property="og:description" content="Estrategia en órbita. Conoce Orbit, el tracker de portafolio que diseñé: priorización, plan vs. real, costos y documentación.">
+<meta property="og:url" content="https://portafolio-pmo.vercel.app/proyectos/orbit">
+<meta property="og:image" content="https://portafolio-pmo.vercel.app/og/orbit.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a href="/" class="marca" aria-label="Gustavo Copara, ir al portal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="mg" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9EA4FF"/><stop offset="1" stop-color="#3B3F9E"/></radialGradient></defs><ellipse cx="20" cy="20" rx="18" ry="7" fill="none" stroke="#0FB5D6" stroke-width="2" transform="rotate(-20 20 20)"/><circle cx="20" cy="20" r="8" fill="url(#mg)"/><circle cx="35" cy="14" r="2.2" fill="#FFB547"/></svg>
+      <span>Gustavo Copara<small>PMO estratégico</small></span>
+    </a>
+    <ul>
+      <li><a href="/">Sobre mí</a></li>
+      <li><a href="/proyectos" aria-current="page">Proyectos</a></li>
+      <li><a href="#modulos">Módulos</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+    </ul>
+    <a href="#acceso" class="btn">Probar la demo</a>
+  </div>
+</nav>
+
+<header id="inicio" class="hero">
+  <div class="wrap">
+    <div>
+      <div class="mono etiqueta rev"><a href="/proyectos" style="color:var(--azul)">Proyectos</a> / <b>●</b> Orbit · Herramienta propia</div>
+      <h1 class="rev" style="--d:80ms">Estrategia en <span class="serif">órbita</span></h1>
+      <p class="lead rev" style="--d:160ms">Pongo cada proyecto en la trayectoria correcta. Diseñé <b>Orbit</b>, un tracker de portafolio que conecta priorización, ejecución, costos y documentación en una sola fuente de verdad para la alta dirección.</p>
+      <div class="acciones rev" style="--d:240ms">
+        <a href="#demo" class="btn luz">Ver Orbit en acción <span class="flecha" aria-hidden="true">→</span></a>
+        <a href="/" class="btn">Quién está detrás</a>
+      </div>
+      <div class="datos-hero rev" style="--d:320ms">
+        <div><strong>5</strong><span class="mono">fases de gobierno</span></div>
+        <div><strong>1</strong><span class="mono">fuente de verdad</span></div>
+        <div><strong>10</strong><span class="mono">módulos conectados</span></div>
+      </div>
+    </div>
+    <div class="hero-arte rev" style="--d:200ms" aria-hidden="true">
+      <canvas id="escena"></canvas>
+      <svg viewBox="0 0 500 500">
+        <circle cx="250" cy="250" r="230" fill="none" stroke="#D5D9E2" stroke-dasharray="2 6"/>
+        <g class="gira2">
+          <circle cx="250" cy="250" r="190" fill="none" stroke="#D5D9E2"/>
+          <circle cx="440" cy="250" r="9" fill="#D97706"/><circle cx="60" cy="250" r="7" fill="#7C3AED"/><circle cx="250" cy="60" r="6" fill="#059669"/>
+        </g>
+        <g class="gira">
+          <circle cx="250" cy="250" r="140" fill="none" stroke="#C7D5F7"/>
+          <circle cx="349" cy="151" r="8" fill="#0891B2"/><circle cx="151" cy="349" r="8" fill="#2563EB"/><circle cx="390" cy="250" r="5" fill="#E11D48"/>
+        </g>
+        <circle cx="250" cy="250" r="90" fill="none" stroke="#E6E8EE"/>
+        <circle cx="250" cy="250" r="58" fill="#2563EB"/>
+        <circle cx="250" cy="250" r="58" fill="url(#brillo)"/>
+        <defs><radialGradient id="brillo" cx="35%" cy="30%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <text x="250" y="255" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-weight="700" font-size="15">Estrategia</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="franja" aria-hidden="true"><div id="franja"></div></div>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">01 / 05</div>
+      <div><h2>El portafolio vivía en <span class="serif">mil archivos</span></h2>
+      <p>Hojas de cálculo que se desactualizan apenas se envían, correos con la «versión final final» y reportes que llegan tarde al comité. Ese es el punto de partida de casi toda organización.</p></div>
+    </div>
+    <div class="problema">
+      <div class="pila rev" id="pila" role="img" aria-label="Ilustración: pila desordenada de hojas de cálculo"></div>
+      <div>
+        <div class="item rev"><b>i.</b><div><h3>Reportes manuales</h3><p>Días armando presentaciones que nacen viejas.</p></div></div>
+        <div class="item rev" style="--d:60ms"><b>ii.</b><div><h3>Priorización por intuición</h3><p>Sin criterios de impacto ni esfuerzo, gana quien insiste más.</p></div></div>
+        <div class="item rev" style="--d:120ms"><b>iii.</b><div><h3>Personas sobrecargadas</h3><p>Nadie lo ve hasta que el proyecto ya se retrasó.</p></div></div>
+        <div class="item rev" style="--d:180ms"><b>iv.</b><div><h3>Documentos sueltos</h3><p>Actas sin firmar, versiones perdidas y auditorías difíciles.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modulos" class="alt">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">02 / 05</div>
+      <div><h2>Diez módulos, <span class="serif">una sola órbita</span></h2>
+      <p>Cada módulo responde una pregunta de la dirección y comparte los mismos datos con el resto. Nada se escribe dos veces.</p></div>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">03 / 05</div>
+      <div><h2>Un portafolio <span class="serif">bajo control</span></h2>
+      <p>Así se ve Orbit por dentro, con un portafolio ficticio de 12 proyectos tecnológicos. Todos los nombres, fechas y montos son de demostración.</p></div>
+    </div>
+    <div class="consola rev">
+      <div class="consola-barra">
+        <span class="mono">orbit · vistas de la herramienta</span>
+        <div class="tabs" role="tablist" aria-label="Vistas de Orbit">
+          <button role="tab" aria-selected="true" aria-controls="v-inicio" id="t-inicio">Inicio</button>
+          <button role="tab" aria-selected="false" aria-controls="v-prio" id="t-prio">Priorización</button>
+          <button role="tab" aria-selected="false" aria-controls="v-tareas" id="t-tareas">Mis tareas</button>
+          <button role="tab" aria-selected="false" aria-controls="v-bitacora" id="t-bitacora">Bitácora</button>
+        </div>
+      </div>
+      <figure class="vista" role="tabpanel" id="v-inicio" aria-labelledby="t-inicio"><img src="/vistas/inicio.jpg" alt="Orbit: resumen ejecutivo del portafolio con avance planificado vs. real" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-prio" aria-labelledby="t-prio" hidden><img src="/vistas/priorizacion.jpg" alt="Orbit: portafolio priorizado con puntaje y nivel de prioridad" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-tareas" aria-labelledby="t-tareas" hidden><img src="/vistas/mis-tareas.jpg" alt="Orbit: tablero personal con proyectos, próximas tareas y calendario" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+      <figure class="vista" role="tabpanel" id="v-bitacora" aria-labelledby="t-bitacora" hidden><img src="/vistas/bitacora.jpg" alt="Orbit: bitácora general con situaciones, acuerdos y alertas" width="1800" height="1080" loading="lazy" decoding="async"></figure>
+    </div>
+    <p class="nota" style="text-align:center">Capturas con datos ficticios. La herramienta real funciona sobre una base de datos con seguridad por roles.</p>
+
+    <div class="acceso rev" id="acceso">
+      <div>
+        <div class="mono">Acceso a la demo</div>
+        <h3>¿Quieres recorrer Orbit en vivo?</h3>
+        <p>Déjame tus datos y te contacto para darte un acceso guiado a la demo.</p>
+      </div>
+      <form id="formAcceso" novalidate>
+        <div class="campos">
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+          <label>Empresa<input name="empresa" autocomplete="organization"></label>
+          <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+        </div>
+        <label><span>¿Para qué te interesa Orbit? <span class="opc">(opcional)</span></span><textarea name="mensaje" rows="3"></textarea></label>
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="enviar">
+          <button type="submit" class="btn luz">Solicitar acceso <span class="flecha" aria-hidden="true">→</span></button>
+          <span class="estado" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">04 / 05</div>
+      <div><h2>Gobierno de <span class="serif">punta a punta</span></h2>
+      <p>Cada fase tiene sus entregables y sus documentos. El avance documental se mide igual que el avance del cronograma.</p></div>
+    </div>
+    <div class="ciclo rev" id="ciclo"></div>
+  </div>
+</section>
+
+<section id="impacto">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">05 / 05</div>
+      <div><h2>Lo que gana <span class="serif">la organización</span></h2>
+      <p>Orbit no es solo un tablero: es una forma de gobernar el portafolio con datos.</p></div>
+    </div>
+    <div class="impacto" id="impactoGrid"></div>
+    <div class="stack rev">
+      <span><b>Next.js</b> · web moderna</span><span><b>PostgreSQL</b> · seguridad por filas y roles</span><span><b>Nube</b> · integración continua</span><span><b>Pruebas</b> automatizadas</span><span><b>Design system</b> propio</span><span><b>Auditoría</b> y líneas base</span>
+    </div>
+  </div>
+</section>
+
+<section id="perfil" class="alt">
+  <div class="wrap">
+    <div class="capitulo rev">
+      <div class="num">Autor</div>
+      <div><h2>Quién está <span class="serif">detrás</span></h2>
+      <p>Diseñé Orbit a partir de lo que viví liderando portafolios de transformación digital en el sector público y privado.</p></div>
+    </div>
+    <div class="perfil">
+      <div class="ficha rev">
+        <div class="ini" aria-hidden="true">GC</div>
+        <h3>Gustavo Copara</h3>
+        <p>PMO · Planeamiento estratégico · Transformación digital</p>
+        <hr>
+        <div class="creds"><span>PMI · Agile</span><span>Scrum Master</span><span>Balanced Scorecard</span><span>Six Sigma</span><span>Power BI</span></div>
+      </div>
+      <div class="rev relato">
+        <small>Por qué existe Orbit</small>
+        <p>En cada organización encontré el mismo problema: <b>el portafolio vivía en hojas de cálculo</b> y la dirección decidía con información atrasada. Orbit es mi respuesta: llevar el gobierno de proyectos a una herramienta donde todos miran los mismos números.</p>
+        <div class="acciones">
+          <a class="btn luz" href="/">Conoce mi trayectoria <span class="flecha" aria-hidden="true">→</span></a>
+          <a class="btn" href="/proyectos">Ver más proyectos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="cierre">
+  <div class="wrap rev">
+    <div class="mono">¿Siguiente misión?</div>
+    <h2>Pongamos tu portafolio <span class="serif">en órbita</span></h2>
+    <p>Si buscas un PMO que conecte la estrategia con la ejecución y la respalde con datos, conversemos.</p>
+    <div class="acciones">
+      <a class="btn luz" href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">Escríbeme en LinkedIn <span class="flecha" aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:gustavocopara@gmail.com">gustavocopara@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="anio"></span> <a href="/">Gustavo Copara</a> · Orbit es una herramienta de mi autoría.</span><span>Proyectos, personas, fechas y montos de esta página son ficticios.</span></div>
+</footer>
+
+<script>
+// Módulos: [maqueta, color, título, pregunta que responde, puntos, ancho]
+const MODULOS = [
+  ['inicio', '#2563EB', 'Inicio ejecutivo', 'La foto en diez segundos', ['KPIs de avance, desviación e inversión', 'Cierre mensual plan vs. declarado'], true],
+  ['portafolio', '#0891B2', 'Portafolio', 'La ficha de cada proyecto', ['Equipo, sponsor y dedicación', 'Riesgos, beneficios e hitos'], true],
+  ['priorizacion', '#059669', 'Priorización', '¿Qué hacemos primero?', ['Impacto 70 % · esfuerzo 30 %', 'Ranking automático']],
+  ['business', '#D97706', 'Business Case', 'Cada inversión, justificada', ['ROI, VAN, TIR y payback', 'Aprobación por estados']],
+  ['monitoreo', '#7C3AED', 'Monitoreo', 'El plan contra la realidad', ['Días hábiles y fecha de corte', 'Gantt, bitácora y líneas base']],
+  ['costeo', '#E11D48', 'Costeo de horas', '¿Quién está sobrecargado?', ['Mapa de carga diario o mensual', 'Alertas sobre 8 h al día']],
+  ['documentos', '#0891B2', 'Documentación', 'Ocho documentos por proyecto', ['Formatos por fase', 'Versiones y adjuntos']],
+  ['tareas', '#059669', 'Mis tareas', 'Cada responsable, lo suyo', ['Tablero personal', 'Horas comprometidas']],
+  ['solicitudes', '#7C3AED', 'Gestión de la demanda', 'Las ideas entran ordenadas', ['Registro por gerencia', 'Paso directo al portafolio'], true],
+  ['seguridad', '#2563EB', 'Seguridad y auditoría', 'Cada rol ve lo que le toca', ['Permisos por rol y gerencia', 'Historial de cambios'], true],
+];
+
+const IMPACTO = [
+  ['01', 'Una sola fuente de verdad', 'Comité, gerencias y equipos miran los mismos números.'],
+  ['02', 'Decisiones más rápidas', 'El estado del portafolio está listo cuando se necesita, sin armar reportes.'],
+  ['03', 'Alertas tempranas', 'Desviaciones, sobrecargas y cruces de calendario antes de que sean retrasos.'],
+  ['04', 'Inversión bajo control', 'Business Case y costeo conectan cada proyecto con su retorno esperado.'],
+  ['05', 'Gobierno y cumplimiento', 'Documentos por fase, aprobaciones y auditoría para revisiones internas y externas.'],
+  ['06', 'Escalable', 'Nuevas gerencias, catálogos y proyectos sin rehacer la herramienta.'],
+];
+
+const CICLO = [
+  ['#7C3AED', 'Fase 01', 'Demanda', [['Solicitud', '—'], ['Business Case', 'D0'], ['Priorización', '—']]],
+  ['#2563EB', 'Fase 02', 'Inicio', [['Acta de Constitución', 'D1'], ['Acta de Requerimiento', 'D2'], ['Línea base', '—']]],
+  ['#0891B2', 'Fase 03', 'Ejecución', [['Actividades', '—'], ['Bitácora', '—'], ['Costeo de horas', '—']]],
+  ['#059669', 'Fase 04', 'Monitoreo', [['Acta de Capacitación', 'D3'], ['Acta de Comunicación', 'D4'], ['Check List', 'D5']]],
+  ['#D97706', 'Fase 05', 'Cierre', [['Acta de Conformidad', 'D6'], ['Acta de Cierre', 'D7'], ['Lecciones', '—']]],
+];
+
+
+/* ===================================================================== */
+const $ = (s) => document.querySelector(s);
+
+/* ---------- Maquetas isométricas (SVG) ---------- */
+const COS = Math.cos(Math.PI / 6), SIN = Math.sin(Math.PI / 6);
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const tinte = (h, f) => { const m = (v) => Math.max(0, Math.min(255, Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f)))); return '#' + rgb(h).map((v) => m(v).toString(16).padStart(2, '0')).join(''); };
+const BASE = '#E2E8F0', GRIS = '#CBD5E1';
+function maqueta(tipo, color) {
+  const U = 13.5, ox = 100, oy = 92, cajas = [];
+  const pt = (x, y, z) => [ox + (x - y) * COS * U, oy + (x + y) * SIN * U - z * U];
+  const caja = (x, y, z, w, d, h, col = color, op = 1) => cajas.push({ x, y, z, w, d, h, col, op });
+  const claro = tinte(color, .55);
+  switch (tipo) {
+    case 'inicio': caja(-3, -3, 0, 6, 6, .35, BASE); [[-2.4, -2.4, 1.6], [-.6, -2.4, 2.6], [1.2, -2.4, 1.1], [-2.4, -.4, .8], [-.6, -.4, 3.6], [1.2, -.4, 2.0]].forEach(([x, y, h], i) => caja(x, y, .35, 1.2, 1.4, h, i === 4 ? color : claro)); break;
+    case 'portafolio': [0, 1, 2, 3].forEach((i) => caja(-2.6 + i * .25, -2.6 + i * .25, i * .95, 5.2 - i * .5, 5.2 - i * .5, .45, i === 3 ? color : tinte(color, .7 - i * .15))); break;
+    case 'priorizacion': caja(-3.2, -3.2, 0, 6.4, 6.4, .25, BASE); [[-2.6, -2.6, 1.0, GRIS], [.4, -2.6, 3.8, color], [-2.6, .4, .6, GRIS], [.4, .4, 2.0, claro]].forEach(([x, y, h, c]) => caja(x, y, .25, 2.2, 2.2, h, c)); break;
+    case 'business': [[-2.6, -1.4, 1.2], [-1.1, -1.4, 2.0], [.4, -1.4, 2.8], [1.9, -1.4, 4.0]].forEach(([x, y, h], i) => { const n = Math.round(h / .4); for (let k = 0; k < n; k++) caja(x, y, k * .4, 1.2, 1.2, .32, i === 3 ? color : (k % 2 ? claro : tinte(color, .35))); }); break;
+    case 'monitoreo': caja(-3.4, -2, 0, 6.8, 4, .2, BASE); [0, 1, 2, 3].forEach((i) => { const p = [2.2, 3.0, 3.6, 2.8][i], q = [2.4, 2.6, 3.4, 1.6][i]; caja(-3 + i * 1.7, -1.4, .2, .7, .9, p, GRIS); caja(-3 + i * 1.7, -.2, .2, .7, .9, q, i === 3 ? '#E11D48' : color); }); break;
+    case 'costeo': { const H = [.3, .6, 1, .5, .8, 1.4, .4, .7, 2.8, .9, .5, .6, 1.1, .4, .3, .8, .6, .9, .5, .4]; for (let x = 0; x < 5; x++) for (let y = 0; y < 4; y++) { const h = H[x * 4 + y]; caja(-3 + x * 1.25, -2.5 + y * 1.25, 0, 1.05, 1.05, h, h > 2 ? color : tinte('#2563EB', .75 - h * .3)); } break; }
+    case 'documentos': for (let i = 0; i < 8; i++) caja(-2.2 + i * .26, -1.8 - i * .12, i * .44, 3.2, 4, .12, i === 7 ? color : tinte(color, .8 - i * .07)); break;
+    case 'tareas': [-3.2, -1.2, .8, 2.8].forEach((x, i) => caja(x, -1.6, 0, 1.6, 3.2, i === 1 ? 1.6 : i === 0 ? .9 : .45, i < 2 ? color : GRIS)); break;
+    case 'solicitudes': [5.4, 4.2, 3.0, 1.8, .9].forEach((w, i) => caja(-w / 2, -w / 2, (4 - i) * .78, w, w, .35, i === 4 ? '#D97706' : tinte(color, .75 - i * .15))); break;
+    case 'seguridad': caja(-2.4, -2.4, 0, 4.8, 4.8, .5, BASE); caja(-1, -1, 1.2, 2, 2, 2, color); caja(-2, -2, .5, 4, 4, 3.8, color, .14); break;
+  }
+  cajas.sort((a, b) => (a.x + a.w / 2 + a.y + a.d / 2 + a.z) - (b.x + b.w / 2 + b.y + b.d / 2 + b.z));
+  const f = (p) => p.map((v) => v.toFixed(1)).join(','), poly = (ps) => ps.map(f).join(' ');
+  let svg = `<ellipse cx="${ox}" cy="${oy + 34}" rx="80" ry="22" fill="#0F172A" opacity=".05"/>`;
+  for (const { x, y, z, w, d, h, col, op } of cajas) {
+    const A = pt(x, y, z + h), B = pt(x + w, y, z + h), C = pt(x + w, y + d, z + h), D = pt(x, y + d, z + h);
+    const Bb = pt(x + w, y, z), Cb = pt(x + w, y + d, z), Db = pt(x, y + d, z);
+    svg += `<polygon points="${poly([D, C, Cb, Db])}" fill="${tinte(col, -.12)}" fill-opacity="${op}"/>`;
+    svg += `<polygon points="${poly([C, B, Bb, Cb])}" fill="${tinte(col, -.28)}" fill-opacity="${op}"/>`;
+    svg += `<polygon points="${poly([A, B, C, D])}" fill="${tinte(col, .18)}" fill-opacity="${op}"/>`;
+    svg += `<polyline points="${poly([D, A, B])}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".7"/>`;
+  }
+  return `<svg class="maqueta" viewBox="0 0 200 160" aria-hidden="true">${svg}</svg>`;
+}
+
+/* ---------- Contenido ---------- */
+const lemas = ['Priorización', 'Business Case', 'Plan vs. real', 'Fecha de corte', 'Carga de horas', 'Líneas base', 'Documentación por fase', 'KPIs y OKRs', 'Auditoría'];
+$('#franja').innerHTML = [...lemas, ...lemas].map((t) => `<span>${t}</span>`).join('');
+$('#bento').innerHTML = MODULOS.map(([t, c, h, q, l, ancho], i) => `<article class="modulo rev${ancho ? ' ancho' : ''}" style="--acento:${c};--d:${(i % 3) * 60}ms">${maqueta(t, c)}<span class="mono">${String(i + 1).padStart(2, '0')} · ${q}</span><h3>${h}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#impactoGrid').innerHTML = IMPACTO.map(([n, t, d], i) => `<div class="rev" style="--d:${(i % 3) * 70}ms"><strong>${n}</strong><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('#ciclo').innerHTML = CICLO.map(([c, n, t, l]) => `<div class="fase" style="--c:${c}"><div class="mono">${n}</div><h3>${t}</h3><ul>${l.map(([x, k]) => `<li>${x}<span>${k}</span></li>`).join('')}</ul></div>`).join('');
+$('#anio').textContent = new Date().getFullYear();
+
+// Pila de hojas de cálculo desordenadas, en perspectiva
+(() => {
+  const nombres = ['Portafolio_v7_FINAL.xlsx', 'avance_comite (2).xlsx', 'horas_equipo_OCT.xlsx', 'priorizacion_REV.xlsx', 'cronograma_final_final.xlsx', 'BC_ERP_copia.xlsx'];
+  const celdas = (i) => Array.from({ length: 8 }, (_, k) => { const rojo = (k + i) % 4 === 0; return `<i style="left:${10 + (k % 3) * 95}px;top:${36 + Math.floor(k / 3) * 50 + (k % 2) * 20}px;width:${40 + ((k * 37 + i * 13) % 50)}px;background:${rojo ? 'rgba(225,29,72,.28)' : k % 3 === 1 ? 'rgba(217,119,6,.22)' : 'rgba(100,116,139,.16)'}"></i>`; }).join('');
+  $('#pila').innerHTML = nombres.map((n, i) => `<div class="hoja" data-nombre="${n}" style="transform:translate3d(${(i - 2.5) * 30}px,${(i - 2.5) * -34}px,${i * 22}px) rotateX(54deg) rotateZ(${-40 + i * 11 + (i % 2 ? 7 : -5)}deg)">${celdas(i)}</div>`).join('');
+})();
+
+/* ---------- Demo ---------- */
+
+document.querySelectorAll('[role=tab]').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('[role=tab]').forEach((x) => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
+}));
+document.querySelectorAll('.vista').forEach((v) => v.addEventListener('contextmenu', (e) => e.preventDefault()));
+
+// Solicitud de acceso a la demo: llega por correo vía FormSubmit
+(() => {
+  const form = $('#formAcceso'), estado = form.querySelector('.estado'), boton = form.querySelector('button');
+  const decir = (txt, clase = '') => { estado.textContent = txt; estado.className = 'estado ' + clase; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nombre = form.nombre, correo = form.correo;
+    nombre.setAttribute('aria-invalid', !nombre.value.trim());
+    correo.setAttribute('aria-invalid', !correo.checkValidity() || !correo.value.trim());
+    if (!nombre.value.trim() || !correo.value.trim() || !correo.checkValidity()) { decir('Escribe tu nombre y un correo válido.', 'error'); return; }
+    if (form._honey.value) return;
+    boton.disabled = true; decir('Enviando…');
+    try {
+      const datos = Object.fromEntries(new FormData(form));
+      delete datos._honey;
+      const r = await fetch('https://formsubmit.co/ajax/gustavocopara@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...datos, _subject: 'Orbit · solicitud de acceso a la demo', _template: 'table' }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      form.reset(); decir('¡Gracias! Te escribiré pronto con tu acceso.', 'ok');
+    } catch (err) {
+      decir('No se pudo enviar. Escríbeme a gustavocopara@gmail.com.', 'error');
+    } finally { boton.disabled = false; }
+  });
+})();
+
+// Aparición al hacer scroll y navegación con borde
+const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('on'), obs.unobserve(e.target))), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > 40), { passive: true });
+</script>
+<script type="module">
+/* ---------- Escena 3D del hero (versión clara): núcleo de cristal, 5 anillos (fases) y 12 satélites (proyectos) ---------- */
+const canvas = document.getElementById('escena');
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (canvas.clientWidth > 0) try {
+  const THREE = await import('three');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0xffffff, 0);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
+  camera.position.set(0, 0.8, 14.5);
+  camera.lookAt(0, 0, 0);
+  const sistema = new THREE.Group();
+  scene.add(sistema);
+
+  // Núcleo: cristal facetado iridiscente
+  const nucleo = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.25, 1),
+    new THREE.MeshPhysicalMaterial({ color: 0x3a3fc8, metalness: 0.35, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [200, 900], envMapIntensity: 1.1, flatShading: true }),
+  );
+  sistema.add(nucleo);
+  const red = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.62, 1)), new THREE.LineBasicMaterial({ color: 0x0891b2, transparent: true, opacity: 0.35 }));
+  sistema.add(red);
+
+  // Anillos (5 fases) y satélites (12 proyectos, color según su estado)
+  const COLORES = [0x7c3aed, 0x2563eb, 0x0891b2, 0x059669, 0xd97706];
+  const ESTADOS = [0x2563eb, 0x2563eb, 0x2563eb, 0xe11d48, 0x2563eb, 0x2563eb, 0x059669, 0x2563eb, 0x64748b, 0xe11d48, 0x2563eb, 0xd97706];
+  const orbitas = [];
+  for (let i = 0; i < 5; i++) {
+    const radio = 2.15 + i * 0.52;
+    const pivote = new THREE.Group();
+    pivote.rotation.set(1.22 + (i - 2) * 0.13, (i * 0.7) % 3, (i - 2) * 0.17);
+    pivote.add(new THREE.Mesh(new THREE.TorusGeometry(radio, i === 2 ? 0.016 : 0.01, 8, 280), new THREE.MeshBasicMaterial({ color: COLORES[i], transparent: true, opacity: 0.65 })));
+    const marcas = new THREE.BufferGeometry(), pos = [];
+    for (let k = 0; k < 90; k++) { const a = (k / 90) * Math.PI * 2; pos.push(Math.cos(a) * radio, Math.sin(a) * radio, 0); }
+    marcas.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    pivote.add(new THREE.Points(marcas, new THREE.PointsMaterial({ color: COLORES[i], size: 0.035, transparent: true, opacity: 0.6 })));
+    const giro = new THREE.Group(); pivote.add(giro);
+    sistema.add(pivote);
+    orbitas.push({ giro, vel: 0.05 + (4 - i) * 0.025, radio });
+  }
+  ESTADOS.forEach((c, j) => {
+    const o = orbitas[j % 5], a = j * 2.4, t = 0.08 + (j % 3) * 0.03;
+    const sat = new THREE.Mesh(new THREE.SphereGeometry(t, 24, 24), new THREE.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.1 }));
+    sat.position.set(Math.cos(a) * o.radio, Math.sin(a) * o.radio, 0);
+    sat.add(new THREE.Mesh(new THREE.SphereGeometry(t * 2.4, 16, 16), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.12, depthWrite: false })));
+    o.giro.add(sat);
+  });
+
+  // Cinturón de polvo
+  const g = new THREE.BufferGeometry(), n = 1800, p = new Float32Array(n * 3);
+  for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, r = 2.6 + Math.random() * 2.1; p.set([Math.cos(a) * r, (Math.random() - .5) * 0.2, Math.sin(a) * r], k * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const cinturon = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x7c8db5, size: 0.025, transparent: true, opacity: 0.45, depthWrite: false }));
+  cinturon.rotation.set(0.32, 0, -0.18);
+  sistema.add(cinturon);
+
+  const contra = new THREE.DirectionalLight(0x3be3ff, 1.6); contra.position.set(-5, 3, -4); scene.add(contra);
+  const calida = new THREE.DirectionalLight(0xffb547, 0.9); calida.position.set(5, -2, 4); scene.add(calida);
+
+  const ajustar = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  ajustar(); addEventListener('resize', ajustar);
+
+  // Sigue al puntero con inercia
+  const meta = { x: 0, y: 0 }, act = { x: 0, y: 0 };
+  addEventListener('pointermove', (e) => { meta.x = e.clientX / innerWidth - .5; meta.y = e.clientY / innerHeight - .5; }, { passive: true });
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  const reloj = new THREE.Clock();
+  const cuadro = (t) => {
+    act.x += (meta.x - act.x) * 0.045; act.y += (meta.y - act.y) * 0.045;
+    sistema.rotation.y = act.x * 0.5 + t * 0.06;
+    sistema.rotation.x = act.y * 0.3 + Math.sin(t * 0.3) * 0.04;
+    nucleo.rotation.set(t * 0.07, t * 0.18, 0); red.rotation.y = -t * 0.08;
+    orbitas.forEach((o) => { o.giro.rotation.z = t * o.vel; });
+    cinturon.rotation.y = t * 0.025;
+    renderer.render(scene, camera);
+  };
+  cuadro(reducir ? 4 : 0);
+  document.documentElement.classList.add('con3d');
+  if (!reducir) { const bucle = () => { requestAnimationFrame(bucle); if (visible && !document.hidden) cuadro(reloj.getElapsedTime()); }; bucle(); }
+} catch (err) {
+  console.warn('Escena 3D no disponible:', err);
+}
+</script>
+</body>
+</html>

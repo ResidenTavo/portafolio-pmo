@@ -1,10 +1,20 @@
 # Gustavo Copara · PMO Estratégico
 
-Página de portafolio profesional con la demo de **Orbit**, el tracker de portafolio de proyectos que diseñé: priorización, Business Case, monitoreo plan vs. real, costeo de horas y documentación en una sola fuente de verdad.
+Portal profesional: página personal, galería de proyectos y una página por proyecto (empezando por **Orbit**, el tracker de portafolio que diseñé).
 
-- Sitio estático: un solo `index.html`, sin dependencias ni base de datos.
-- Los datos de la demo están en el bloque `DATOS` al inicio del `<script>`; edítalos ahí.
-- Todos los proyectos, personas, fechas y montos son ficticios.
+- Sitio estático, sin dependencias ni base de datos.
+- `index.html`: página personal (perfil, cifras, proyectos destacados, trayectoria, formación y contacto).
+- `proyectos/index.html`: galería de proyectos.
+- `proyectos/orbit/index.html`: caso de Orbit con su demo.
+- `estilos.css`: estilos compartidos por todas las páginas.
+- `og/`: imágenes de vista previa para LinkedIn.
+
+## Sumar un proyecto
+1. Agrega un objeto a la lista `PROYECTOS` en `proyectos/datos.js` (con `destacado: true` también aparece en el inicio).
+2. Crea su página en `proyectos/<id>/index.html` (copia la de Orbit como base) y su portada.
+
+## Foto y CV
+Sube `foto.jpg` y `cv.pdf` a la raíz y escribe sus rutas en `PERFIL` al inicio del `<script>` de `index.html`.
 
 ## Publicar en Vercel
 1. En vercel.com → **Add New → Project** → importa este repositorio.
