@@ -15,10 +15,10 @@
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilos.css">
 </head>
-<body>
+<body class="oscuro">
 
 <nav class="top" id="nav">
   <div class="wrap">
@@ -36,46 +36,65 @@
   </div>
 </nav>
 
-<header id="inicio" class="poster escena-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-texto">
-      <p class="pastilla mono"><b>●</b> Disponible para nuevos retos</p>
-      <h1 class="hero-nombre" data-palabras>Gustavo Copara</h1>
-      <p class="hero-rol">Project Manager <em class="mas-ia">+ IA</em> <span>Llevo la IA a la gestión de proyectos y procesos</span></p>
-      <p class="lead">Ingeniero Industrial con más de 6 años en gestión de proyectos y portafolio, transformación digital y mejora de procesos. Implementé una PMO desde cero y <b>gestioné un portafolio de 25 proyectos</b> de ERP, e-commerce e inteligencia artificial.</p>
-      <div class="acciones" id="accionesHero">
-        <a href="/proyectos" class="btn luz">Ver mis proyectos <span class="flecha" aria-hidden="true">→</span></a>
-        <a href="https://www.linkedin.com/in/gustavo-copara" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+<header id="inicio" class="poster cristal">
+  <div class="wrap">
+    <div class="tablero-v">
+      <div class="v-pill entra mono" style="--d:100ms">Portafolio · Gustavo Copara</div>
+
+      <aside class="v-col entra" style="--d:250ms" data-prof="-6">
+        <div class="vidrio v-mini">
+          <div class="v-avatar"><img src="/fotos/gustavo.jpg" alt=""></div>
+          <b>Gustavo Copara</b>
+          <span class="mono">Lima, Perú</span>
+          <div class="v-redes">
+            <a href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+            <a href="#contacto" aria-label="Contacto"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></a>
+          </div>
+          <span class="v-estado"><i></i>Disponible</span>
+        </div>
+        <div class="vidrio v-riel" aria-label="Herramientas">
+          <span title="MS Project · Jira"><svg viewBox="0 0 24 24"><path d="M4 6h9M8 12h10M6 18h7"/></svg></span>
+          <span title="Power BI · Excel"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <span title="Bizagi · BPM"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+          <span title="IA generativa"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+          <span title="RPA · UiPath"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span>
+          <span title="Scrum · Agile"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></span>
+        </div>
+      </aside>
+
+      <div class="v-foto entra" style="--d:150ms">
+        <div class="v-marco" id="retrato"><img src="/fotos/gustavo.jpg" alt="Gustavo Copara"></div>
+        <div class="v-menu vidrio-oscuro mono"><span>Planifica</span><span>Ejecuta</span><span>Cierra</span></div>
+        <div class="v-deslizador vidrio-oscuro"><i></i><b class="mono">Gustavo</b></div>
       </div>
-      <div class="datos-hero cuatro rev">
-        <div><strong data-contar>25</strong><span class="mono">proyectos en portafolio</span></div>
-        <div><strong data-contar>17</strong><span class="mono">cerrados al año</span></div>
-        <div><strong data-contar>18</strong><span class="mono">iniciativas estratégicas</span></div>
-        <div><strong data-contar>800+</strong><span class="mono">perfiles de puesto</span></div>
-      </div>
-    </div>
 
-    <div class="escena" aria-hidden="true">
-      <div class="aura"></div>
-      <svg class="planta p1" viewBox="0 0 120 200"><path d="M60 200V90" stroke="#15803D" stroke-width="3"/><path d="M60 120C30 110 12 80 14 52c26 6 44 30 46 68z" fill="#4ADE80"/><path d="M60 100c24-12 42-40 38-70-26 8-40 34-38 70z" fill="#22C55E"/><path d="M60 150c-22-2-40-18-46-40 24-2 42 14 46 40z" fill="#86EFAC"/><path d="M60 140c20-6 36-24 38-46-22 2-36 22-38 46z" fill="#16A34A"/></svg>
-      <svg class="planta p2" viewBox="0 0 100 150"><path d="M50 150V70" stroke="#15803D" stroke-width="3"/><path d="M50 96C26 90 12 66 14 44c22 6 36 26 36 52z" fill="#86EFAC"/><path d="M50 84c20-10 34-32 30-56-20 6-32 28-30 56z" fill="#4ADE80"/></svg>
-
-      <div class="pedestal"><i></i><i></i><i></i></div>
-
-      <div class="flota f-retrato" style="--d:200ms" data-prof="-6">
-        <div class="aro"><div class="foto-grande" id="retrato"><img src="/fotos/gustavo.jpg" alt="Gustavo Copara"></div></div>
+      <div class="v-titulo entra" style="--d:300ms">
+        <span class="mono v-saludo">Hola, soy</span>
+        <h1 class="v-nombre" data-palabras>Gustavo Copara</h1>
+        <p class="v-rol">Project Manager <em>+ IA</em></p>
+        <p class="v-intro">Ingeniero Industrial con más de 6 años en gestión de proyectos y portafolio, transformación digital y mejora de procesos. Implementé una PMO desde cero y <b>gestioné un portafolio de 25 proyectos</b> de ERP, e-commerce e inteligencia artificial.</p>
+        <div class="acciones" id="accionesHero">
+          <a href="/proyectos" class="btn v-btn-claro">Ver mis proyectos <span class="flecha" aria-hidden="true">→</span></a>
+          <a href="https://www.linkedin.com/in/gustavo-copara" class="btn v-btn" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
 
-      <div class="flota f-dato d1" style="--d:700ms" data-prof="14"><div><b>25</b><span>proyectos en<br>portafolio</span></div></div>
-      <div class="flota f-dato d2" style="--d:850ms" data-prof="-12"><div><b>17</b><span>cerrados<br>al año</span></div></div>
-      <div class="flota f-dato d3" style="--d:1000ms" data-prof="18"><div><b>16</b><span>certificaciones<br>Scrum · Six Sigma · IA</span></div></div>
+      <div class="v-control entra" style="--d:450ms" data-prof="8">
+        <div class="vidrio v-botones">
+          <span class="v-tog t1"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" transform="rotate(45 12 12)"/></svg><small>PMO</small></span>
+          <span class="v-tog t2"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4"/></svg><small>IA</small></span>
+          <span class="v-tog t3"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg><small>Agile</small></span>
+          <span class="v-tog t4"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7"/></svg><small>Datos</small></span>
+        </div>
+        <div class="vidrio v-barras">
+          <div class="v-barra" style="--p:1"><i></i><b data-contar>25</b><small>proyectos</small></div>
+          <div class="v-barra" style="--p:.68"><i></i><b data-contar>17</b><small>cerrados/año</small></div>
+        </div>
+        <div class="vidrio v-dato"><b data-contar>18</b><small>iniciativas estratégicas</small></div>
+        <div class="vidrio v-dato"><b data-contar>800+</b><small>perfiles de puesto</small></div>
+      </div>
 
-      <div class="flota f-icono i-hito" style="--d:600ms" data-prof="16"><svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3" transform="rotate(45 20 20)" fill="none" stroke="#fff" stroke-width="3.2"/><rect x="15" y="15" width="10" height="10" rx="1.5" fill="#fff"/></svg></div>
-      <div class="flota f-3d i-chip" style="--d:750ms" data-prof="-14"><div data-ilu="chip"></div></div>
-      <div class="flota f-3d i-robot" style="--d:950ms" data-prof="12"><div data-ilu="robot"></div></div>
-      <div class="flota f-3d i-chat" style="--d:1100ms" data-prof="-20"><div data-ilu="chat"></div></div>
-
-      <div class="placa"><b>Gustavo Copara</b><span>Project Manager</span></div>
+      <div class="v-lema entra mono" style="--d:600ms">Conecto la estrategia con la ejecución · Planifica · Ejecuta · Cierra</div>
     </div>
   </div>
 </header>
