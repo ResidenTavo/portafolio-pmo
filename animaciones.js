@@ -60,6 +60,17 @@
   addEventListener('scroll', alScroll, { passive: true });
   alScroll();
 
+  // Afiche del inicio: las piezas aparecen y se desplazan con el puntero, cada una a su profundidad
+  const poster = document.querySelector('.poster');
+  if (poster) {
+    requestAnimationFrame(() => poster.classList.add('on'));
+    const piezas = [...poster.querySelectorAll('[data-prof]')];
+    if (fino && !reducir) poster.addEventListener('pointermove', (e) => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      piezas.forEach((p) => { const k = +p.dataset.prof; p.style.setProperty('--px', `${(x * k).toFixed(1)}px`); p.style.setProperty('--py', `${(y * k).toFixed(1)}px`); });
+    }, { passive: true });
+  }
+
   // Tarjetas de proyecto: se inclinan siguiendo al puntero
   if (fino && !reducir) document.addEventListener('pointermove', (e) => {
     const c = e.target.closest?.('a.proyecto');
