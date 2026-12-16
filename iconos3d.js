@@ -4,8 +4,8 @@ function ilu3d(tipo) {
   const k = 'i3' + (++ilu3dN);
   const g = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${k}${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   const defs = `<defs>
-    ${g('v', '#A78BFA', '#6D28D9')}${g('vo', '#8B5CF6', '#4C1D95')}${g('b', '#60A5FA', '#1D4ED8')}${g('w', '#FFFFFF', '#E0E7FF')}
-    ${g('d', '#334155', '#0F172A')}${g('c', '#67E8F9', '#0891B2')}${g('m', '#6EE7B7', '#059669')}${g('a', '#FDE68A', '#F59E0B')}
+    ${g('v', '#A78BFA', '#6D28D9')}${g('vo', '#8B5CF6', '#4C1D95')}${g('b', '#818CF8', '#4F46E5')}${g('w', '#FFFFFF', '#E0E7FF')}
+    ${g('d', '#334155', '#0F172A')}${g('c', '#C4B5FD', '#7C3AED')}${g('m', '#A78BFA', '#6D28D9')}${g('a', '#FDE68A', '#F59E0B')}
     <radialGradient id="${k}o" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".6" stop-color="#7C3AED"/><stop offset="1" stop-color="#4C1D95"/></radialGradient>
     <filter id="${k}s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1E1B4B" flood-opacity=".25"/></filter>
   </defs>`;
@@ -56,6 +56,23 @@ function ilu3d(tipo) {
       <circle cx="96" cy="52" r="7" fill="none" stroke="#fff" stroke-width="3"/>
       <path d="M116 100l4 4 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path d="M34 100h16M42 92l8 8-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    laptop: `<g filter="${f}s)">
+      <rect x="22" y="14" width="116" height="80" rx="9" fill="${f}d)"/><rect x="28" y="20" width="104" height="68" rx="5" fill="#1E1B4B"/>
+      <rect x="36" y="30" width="30" height="5" rx="2.5" fill="#A78BFA"/><rect x="70" y="30" width="20" height="5" rx="2.5" fill="#67E8F9"/>
+      <rect x="44" y="41" width="40" height="5" rx="2.5" fill="#C4B5FD"/><rect x="44" y="52" width="26" height="5" rx="2.5" fill="#F0ABFC"/>
+      <rect x="52" y="63" width="34" height="5" rx="2.5" fill="#A78BFA"/><rect x="36" y="74" width="22" height="5" rx="2.5" fill="#67E8F9"/>
+      <rect x="96" y="46" width="28" height="22" rx="6" fill="${f}v)"/><path d="M106 52l-4 5 4 5M114 52l4 5-4 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M10 98h140l-10 14H20z" fill="${f}w)"/><rect x="62" y="98" width="36" height="4" rx="2" fill="#C7D2FE"/></g>`,
+    telefono: `<g filter="${f}s)"><rect x="52" y="8" width="58" height="116" rx="12" fill="${f}d)"/><rect x="57" y="14" width="48" height="104" rx="8" fill="#EDE9FE"/>
+      <rect x="62" y="22" width="38" height="28" rx="5" fill="${f}v)"/><circle cx="72" cy="32" r="4" fill="#fff" opacity=".8"/><path d="M64 46l9-8 7 5 6-4 12 7" stroke="#fff" stroke-width="2" fill="none"/>
+      <rect x="62" y="56" width="38" height="5" rx="2.5" fill="#C4B5FD"/><rect x="62" y="65" width="26" height="5" rx="2.5" fill="#DDD6FE"/>
+      <rect x="62" y="76" width="17" height="17" rx="4" fill="#A78BFA"/><rect x="83" y="76" width="17" height="17" rx="4" fill="#C4B5FD"/><rect x="62" y="97" width="38" height="12" rx="6" fill="${f}vo)"/></g>`,
+    engranaje: `<g filter="${f}s)"><rect x="40" y="30" width="80" height="80" rx="20" fill="${f}w)"/>${brillo(80, 38, 24, 4)}
+      <g transform="translate(80 70)" fill="${f}v)"><circle r="18"/>${[0,45,90,135,180,225,270,315].map((r)=>`<rect x="-5" y="-27" width="10" height="12" rx="3" transform="rotate(${r})"/>`).join('')}<circle r="7" fill="#fff"/></g></g>`,
+    globo: `<g filter="${f}s)"><rect x="40" y="30" width="80" height="80" rx="20" fill="${f}w)"/>${brillo(80, 38, 24, 4)}
+      <g fill="none" stroke="url(#${k}v)" stroke-width="4"><circle cx="80" cy="70" r="24"/><ellipse cx="80" cy="70" rx="11" ry="24"/><path d="M57 62h46M57 78h46"/></g></g>`,
+    grafico: `<g filter="${f}s)"><rect x="40" y="30" width="80" height="80" rx="20" fill="${f}w)"/>${brillo(80, 38, 24, 4)}
+      <rect x="56" y="74" width="11" height="22" rx="3" fill="#C4B5FD"/><rect x="74" y="60" width="11" height="36" rx="3" fill="${f}v)"/><rect x="92" y="48" width="11" height="48" rx="3" fill="${f}vo)"/></g>`,
     nube: `<g filter="${f}s)"><path d="M40 92a22 22 0 0 1 4-44 30 30 0 0 1 56-8 22 22 0 0 1 24 30 16 16 0 0 1-4 22z" fill="${f}v)"/>${brillo(78, 34, 18, 4)}
       <path d="M80 82V54m-10 10 10-10 10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
     chat: `<g filter="${f}s)"><path d="M28 30h104a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H70l-24 20v-20H28a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14z" fill="${f}v)"/>${brillo(76, 36, 30, 4)}
