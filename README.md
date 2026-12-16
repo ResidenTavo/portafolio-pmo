@@ -1,4 +1,4 @@
-# Gustavo Copara · PMO Estratégico
+# Gustavo Copara · Project Manager
 
 Portal profesional: página personal, galería de proyectos y una página por proyecto (empezando por **Orbit**, el tracker de portafolio que diseñé).
 
