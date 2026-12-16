@@ -7,6 +7,7 @@ Portal profesional: página personal, galería de proyectos y una página por pr
 - `proyectos/index.html`: galería de proyectos.
 - `proyectos/orbit/index.html`: caso de Orbit con su demo.
 - `estilos.css`: estilos compartidos por todas las páginas.
+- `animaciones.js`: animaciones del inicio y la galería (respetan "reducir movimiento" del sistema).
 - `og/`: imágenes de vista previa para LinkedIn.
 
 ## Sumar un proyecto

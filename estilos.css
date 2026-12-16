@@ -306,3 +306,66 @@ nav.top ul a[aria-current='page'] { color: var(--tinta); }
 .datos-hero.cuatro .mono { line-height: 1.5; margin-top: 4px; }
 .datos-hero.cuatro strong { font-size: 30px; }
 @media (max-width: 560px) { .datos-hero.cuatro { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .datos-hero.cuatro strong { font-size: 26px; } }
+
+/* ---------- Animaciones del portal ---------- */
+.progreso { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--azul), var(--cian), var(--violeta)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* Titular por palabras */
+[data-palabras] .palabra { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(6px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); transition-delay: calc(120ms + var(--i) * 70ms); }
+[data-palabras].on .palabra { opacity: 1; transform: none; filter: none; }
+
+/* Fondo del hero con luces que se desplazan */
+.hero::before, .hero::after, .cabecera::before { content: ''; position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; }
+.hero::before { width: 520px; height: 520px; left: -160px; top: -120px; background: rgba(37,99,235,.16); animation: deriva 18s ease-in-out infinite alternate; }
+.hero::after { width: 420px; height: 420px; right: -120px; bottom: -160px; background: rgba(8,145,178,.14); animation: deriva 22s ease-in-out infinite alternate-reverse; }
+.cabecera { position: relative; overflow: hidden; }
+.cabecera::before { width: 480px; height: 480px; right: -120px; top: -140px; background: rgba(124,58,237,.12); animation: deriva 20s ease-in-out infinite alternate; }
+.hero .wrap, .cabecera .wrap { position: relative; z-index: 1; }
+@keyframes deriva { to { transform: translate(120px, 60px) scale(1.15); } }
+
+/* Retrato: flota y emite ondas */
+.retrato { animation: flotar 6s ease-in-out infinite; }
+.retrato::before, .retrato::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(37,99,235,.35); animation: onda 3.2s var(--ease-out) infinite; pointer-events: none; }
+.retrato::after { animation-delay: 1.6s; }
+.hero-foto .retrato { overflow: visible; }
+.retrato img { border-radius: 50%; }
+@keyframes flotar { 50% { transform: translate(-50%, calc(-50% - 10px)); } }
+@keyframes onda { from { transform: scale(1); opacity: .9; } to { transform: scale(1.55); opacity: 0; } }
+
+/* Cifras con subrayado que crece */
+.datos-hero.cuatro > div { position: relative; border-left-color: transparent; }
+.datos-hero.cuatro > div::before { content: ''; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--azul); transform: scaleY(0); transform-origin: top; transition: transform .9s var(--ease-out); }
+.datos-hero.cuatro > div:nth-child(2)::before { transition-delay: .12s; } .datos-hero.cuatro > div:nth-child(3)::before { transition-delay: .24s; } .datos-hero.cuatro > div:nth-child(4)::before { transition-delay: .36s; }
+.datos-hero.on > div::before { transform: none; }
+
+/* Tarjetas: brillo bajo el puntero */
+a.proyecto { position: relative; transform-style: preserve-3d; will-change: transform; }
+a.proyecto::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,.10), transparent 60%); }
+a.proyecto.inclinada::after { opacity: 1; }
+a.proyecto.inclinada { transition: transform .12s linear, box-shadow .3s ease, border-color .3s ease; }
+.proyecto .portada img { transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { a.proyecto:hover .portada img { transform: scale(1.04); } }
+
+/* Trayectoria: cada fila dibuja su línea al aparecer */
+.linea-tiempo li { position: relative; border-top-color: transparent; }
+.linea-tiempo li::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: linear-gradient(90deg, var(--azul), var(--linea) 40%); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-out); }
+.linea-tiempo li.on::before { transform: none; }
+.linea-tiempo li .cuando b { transition: color .3s ease; }
+@media (hover: hover) and (pointer: fine) { .linea-tiempo li:hover .cuando b { color: var(--azul); } }
+
+/* Listas de formación en cascada */
+.formacion .rev li { opacity: 0; transform: translateX(-10px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.formacion .rev.on li { opacity: 1; transform: none; }
+.formacion .rev.on li:nth-child(n) { transition-delay: calc(var(--n, 0) * 45ms); }
+
+/* Botón principal con destello */
+.btn.luz { position: relative; overflow: hidden; }
+.btn.luz::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: destello 4.5s ease-in-out infinite; }
+@keyframes destello { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-palabras] .palabra { opacity: 1; transform: none; filter: none; transition: none; }
+  .hero::before, .hero::after, .cabecera::before, .retrato, .retrato::before, .retrato::after, .btn.luz::after { animation: none; }
+  .retrato::before, .retrato::after { display: none; }
+  .formacion .rev li, .linea-tiempo li::before, .datos-hero.cuatro > div::before { transition: none; opacity: 1; transform: none; }
+}

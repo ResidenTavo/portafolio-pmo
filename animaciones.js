@@ -1,0 +1,73 @@
+// Animaciones compartidas del portal: aparición al hacer scroll, titular por palabras,
+// cifras que cuentan, barra de progreso de lectura e inclinación de tarjetas.
+(() => {
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Titular: cada palabra sube con un pequeño retraso
+  document.querySelectorAll('[data-palabras]').forEach((h) => {
+    let i = 0;
+    const envolver = (nodo) => {
+      if (nodo.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        nodo.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t.trim()) { frag.append(t); return; }
+          const s = document.createElement('span');
+          s.className = 'palabra'; s.style.setProperty('--i', i++); s.textContent = t;
+          frag.append(s);
+        });
+        nodo.replaceWith(frag);
+      } else if (nodo.nodeType === 1) {
+        nodo.classList.add('palabra'); nodo.style.setProperty('--i', i++);
+      }
+    };
+    [...h.childNodes].forEach(envolver);
+    requestAnimationFrame(() => h.classList.add('on'));
+  });
+
+  // Cifras: cuentan desde 0 hasta su valor cuando aparecen
+  const contar = (el) => {
+    const m = el.textContent.match(/^(\D*)([\d,]+)(.*)$/);
+    if (!m || reducir) return;
+    const [, pre, num, suf] = m, fin = +num.replace(/,/g, ''), t0 = performance.now(), dur = 1400;
+    const paso = (t) => {
+      const p = Math.min(1, (t - t0) / dur), v = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      el.textContent = pre + v.toLocaleString('en-US') + suf;
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+
+  // Aparición al hacer scroll (y arranque de los contadores)
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('[data-contar]').forEach(contar);
+    obs.unobserve(e.target);
+  }), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
+
+  // Barra de progreso de lectura y navegación con borde
+  const nav = document.getElementById('nav');
+  const barra = document.createElement('div');
+  barra.className = 'progreso'; barra.setAttribute('aria-hidden', 'true');
+  document.body.append(barra);
+  const alScroll = () => {
+    nav.classList.toggle('solida', scrollY > 40);
+    const total = document.documentElement.scrollHeight - innerHeight;
+    barra.style.transform = `scaleX(${total > 0 ? scrollY / total : 0})`;
+  };
+  addEventListener('scroll', alScroll, { passive: true });
+  alScroll();
+
+  // Tarjetas de proyecto: se inclinan siguiendo al puntero
+  if (fino && !reducir) document.addEventListener('pointermove', (e) => {
+    const c = e.target.closest?.('a.proyecto');
+    document.querySelectorAll('a.proyecto.inclinada').forEach((x) => { if (x !== c) { x.classList.remove('inclinada'); x.style.transform = ''; } });
+    if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.classList.add('inclinada');
+    c.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+    c.style.setProperty('--mx', `${(x + .5) * 100}%`); c.style.setProperty('--my', `${(y + .5) * 100}%`);
+  }, { passive: true });
+})();

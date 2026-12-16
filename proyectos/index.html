@@ -38,7 +38,7 @@
 <header class="cabecera">
   <div class="wrap">
     <div class="miga rev"><a href="/">Gustavo Copara</a> / Proyectos</div>
-    <h1 class="rev" style="--d:80ms">Proyectos y <span class="serif">herramientas</span></h1>
+    <h1 data-palabras>Proyectos y <span class="serif">herramientas</span></h1>
     <p class="rev" style="--d:160ms">Lo que he construido para gestionar portafolios, procesos y datos. Cada proyecto cuenta el problema, mi rol y el resultado.</p>
   </div>
 </header>
@@ -70,10 +70,7 @@
 const $ = (s) => document.querySelector(s);
 $('#galeria').innerHTML = [...PROYECTOS.map(tarjetaProyecto), tarjetaProxima(PROYECTOS.length)].join('');
 $('#anio').textContent = new Date().getFullYear();
-const obs = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('on'), obs.unobserve(e.target))), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
-document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
-const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > 40), { passive: true });
 </script>
+<script src="/animaciones.js"></script>
 </body>
 </html>
