@@ -41,7 +41,7 @@
     <div class="hero-texto">
       <p class="pastilla mono"><b>●</b> Disponible para nuevos retos</p>
       <h1 class="hero-nombre" data-palabras>Gustavo Copara</h1>
-      <p class="hero-rol">Project Manager <span>Transformación digital, portafolio e IA</span></p>
+      <p class="hero-rol">Project Manager <em class="mas-ia">+ IA</em> <span>Llevo la IA a la gestión de proyectos y procesos</span></p>
       <p class="lead">Ingeniero Industrial con más de 6 años en gestión de proyectos y portafolio, transformación digital y mejora de procesos. Implementé una PMO desde cero y <b>gestioné un portafolio de 25 proyectos</b> de ERP, e-commerce e inteligencia artificial.</p>
       <div class="acciones" id="accionesHero">
         <a href="/proyectos" class="btn luz">Ver mis proyectos <span class="flecha" aria-hidden="true">→</span></a>
@@ -83,8 +83,9 @@
       </div>
 
       <div class="flota f-icono i-hito" style="--d:600ms" data-prof="16"><svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3" transform="rotate(45 20 20)" fill="none" stroke="#fff" stroke-width="3.2"/><rect x="15" y="15" width="10" height="10" rx="1.5" fill="#fff"/></svg></div>
-      <div class="flota f-icono i-graf" style="--d:750ms" data-prof="-14"><span></span><span></span><span></span></div>
-      <div class="flota f-icono i-ok" style="--d:900ms" data-prof="20"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="flota f-3d i-chip" style="--d:750ms" data-prof="-14"><div data-ilu="chip"></div></div>
+      <div class="flota f-3d i-robot" style="--d:950ms" data-prof="12"><div data-ilu="robot"></div></div>
+      <div class="flota f-3d i-chat" style="--d:1100ms" data-prof="-20"><div data-ilu="chat"></div></div>
 
       <div class="placa"><b>Gustavo Copara</b><span>Project Manager</span></div>
     </div>
@@ -184,6 +185,7 @@
 
 <script src="/proyectos/datos.js"></script>
 <script src="/ilustraciones.js"></script>
+<script src="/iconos3d.js"></script>
 <script>
 // Foto y CV: sube el archivo a la raíz del repositorio y escribe aquí su ruta (ej. '/foto.png', '/cv.pdf').
 // La foto luce mejor en PNG sin fondo: se recorta sobre el título como en un afiche.
@@ -227,16 +229,17 @@ const HERRAMIENTAS = [
 ];
 
 const SERVICIOS = [
-  ['portafolio', '#2563EB', 'Gestión de portafolio y PMO', 'Implemento la PMO, priorizo el portafolio y lo gobierno con comités, KPIs y business cases.'],
-  ['inicio', '#0891B2', 'Transformación digital', 'ERP, integraciones bancarias, e-commerce y autocobro: de la idea al sistema en producción.'],
-  ['solicitudes', '#7C3AED', 'Mejora de procesos', 'Mapeo AS-IS / TO-BE, BPM y Lean Six Sigma para quitar pasos, tiempos y costos.'],
-  ['priorizacion', '#059669', 'IA aplicada al negocio', 'Identifico casos de uso, evalúo su valor y los implemento con proveedores: chatbots y automatización.'],
+  ['pmo', '#2563EB', 'Portafolio y PMO', 'Implemento la PMO, priorizo el portafolio y lo gobierno con comités, KPIs y business cases.'],
+  ['digital', '#0891B2', 'Transformación digital', 'ERP, integraciones bancarias, e-commerce y autocobro: de la idea al sistema en producción.'],
+  ['procesos', '#059669', 'Mejora de procesos', 'Mapeo AS-IS / TO-BE, BPM y Lean Six Sigma para quitar pasos, tiempos y costos.'],
+  ['chip', '#7C3AED', 'IA aplicada al negocio', 'Identifico casos de uso, evalúo su valor y los implemento: chatbots, automatización y herramientas propias con IA.', true],
 ];
 
 const $ = (s) => document.querySelector(s);
 const lemas = ['Planeamiento estratégico', 'Gestión de portafolio', 'KPIs y OKRs', 'PMI + Agile', 'Mejora de procesos', 'Transformación digital', 'IA aplicada a procesos', 'Gestión de proveedores'];
 $('#franja').innerHTML = [...lemas, ...lemas].map((t) => `<span>${t}</span>`).join('');
-$('#servicios-grid').innerHTML = SERVICIOS.map(([m, c, t, d], i) => `<article class="servicio rev" style="--acento:${c};--d:${i * 90}ms">${maqueta(m, c)}<span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+$('#servicios-grid').innerHTML = SERVICIOS.map(([m, c, t, d, ia], i) => `<article class="servicio rev${ia ? ' ia' : ''}" style="--acento:${c};--d:${i * 90}ms">${ia ? '<span class="cinta mono">Mi diferencial</span>' : ''}<div class="servicio-ilu">${ilu3d(m)}</div><span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+document.querySelectorAll('[data-ilu]').forEach((el) => { el.innerHTML = ilu3d(el.dataset.ilu); });
 $('#destacados').innerHTML = [...PROYECTOS.filter((p) => p.destacado).map(tarjetaProyecto), tarjetaProxima(1)].join('');
 $('#lineaTiempo').innerHTML = TRAYECTORIA.map(([org, cuando, cargo, logro], i) => `<article class="papel rev" style="--r:${[-1.6, 1.2, -.8, 1.6, -1.2, .9][i % 6]}deg;--d:${(i % 3) * 90}ms"><div class="cuando"><b>${org}</b>${cuando}</div><h3>${cargo}</h3><p>${logro}</p></article>`).join('');
 $('#certificaciones').innerHTML = CERTIFICACIONES.map(([n, e], i) => `<li style="--n:${i}">${n}${e ? `<span>${e}</span>` : ''}</li>`).join('');

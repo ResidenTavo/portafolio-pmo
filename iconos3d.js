@@ -1,0 +1,65 @@
+// Íconos 3D brillantes (SVG). Uso: ilu3d('robot' | 'chip' | 'pmo' | 'digital' | 'procesos' | 'nube' | 'chat')
+let ilu3dN = 0;
+function ilu3d(tipo) {
+  const k = 'i3' + (++ilu3dN);
+  const g = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${k}${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const defs = `<defs>
+    ${g('v', '#A78BFA', '#6D28D9')}${g('vo', '#8B5CF6', '#4C1D95')}${g('b', '#60A5FA', '#1D4ED8')}${g('w', '#FFFFFF', '#E0E7FF')}
+    ${g('d', '#334155', '#0F172A')}${g('c', '#67E8F9', '#0891B2')}${g('m', '#6EE7B7', '#059669')}${g('a', '#FDE68A', '#F59E0B')}
+    <radialGradient id="${k}o" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".6" stop-color="#7C3AED"/><stop offset="1" stop-color="#4C1D95"/></radialGradient>
+    <filter id="${k}s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1E1B4B" flood-opacity=".25"/></filter>
+  </defs>`;
+  const brillo = (x, y, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#fff" opacity=".35"/>`;
+  const piso = `<ellipse cx="80" cy="134" rx="52" ry="6" fill="#1E1B4B" opacity=".10"/>`;
+  const f = `url(#${k}`;
+  const dib = {
+    robot: `${piso}<g filter="${f}s)">
+      <rect x="77" y="14" width="6" height="16" rx="3" fill="${f}w)"/><circle cx="80" cy="13" r="7" fill="${f}o)"/>
+      <rect x="46" y="96" width="68" height="34" rx="16" fill="${f}w)"/><circle cx="80" cy="112" r="7" fill="${f}v)"/>
+      <circle cx="36" cy="66" r="12" fill="${f}vo)"/><circle cx="124" cy="66" r="12" fill="${f}vo)"/>
+      <rect x="34" y="28" width="92" height="74" rx="34" fill="${f}w)"/>
+      <rect x="44" y="44" width="72" height="42" rx="21" fill="${f}d)"/>
+      <ellipse cx="65" cy="65" rx="8" ry="9" fill="#A78BFA"/><ellipse cx="95" cy="65" rx="8" ry="9" fill="#A78BFA"/>
+      <ellipse cx="63" cy="62" rx="3" ry="3.4" fill="#fff"/><ellipse cx="93" cy="62" rx="3" ry="3.4" fill="#fff"/>
+      <path d="M70 76q10 6 20 0" stroke="#A78BFA" stroke-width="3" fill="none" stroke-linecap="round"/>
+      ${brillo(64, 36, 22, 5)}</g>`,
+    chip: `${piso}<g stroke="#A78BFA" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M44 50H24V30M44 90H18M116 50h22V28M116 90h20v18M62 32V16M98 32V18M62 108v14M98 108v16"/></g>
+      <g fill="${f}o)"><circle cx="24" cy="28" r="5"/><circle cx="16" cy="90" r="5"/><circle cx="138" cy="26" r="5"/><circle cx="136" cy="110" r="5"/><circle cx="62" cy="14" r="5"/><circle cx="98" cy="16" r="5"/><circle cx="62" cy="124" r="5"/><circle cx="98" cy="126" r="5"/></g>
+      <g filter="${f}s)"><rect x="40" y="28" width="80" height="84" rx="18" fill="${f}vo)" transform="translate(0 6)"/>
+      <rect x="40" y="28" width="80" height="80" rx="18" fill="${f}v)"/>
+      <rect x="52" y="40" width="56" height="56" rx="12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <text x="80" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="28" fill="#fff">IA</text>
+      ${brillo(66, 36, 20, 4)}</g>`,
+    pmo: `${piso}<g filter="${f}s)">
+      <path d="M70 112h20l4 16H66z" fill="${f}w)"/><rect x="54" y="126" width="52" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="18" y="22" width="124" height="92" rx="12" fill="${f}d)"/>
+      <rect x="25" y="29" width="110" height="78" rx="6" fill="#F8FAFC"/>
+      <rect x="25" y="29" width="110" height="14" rx="6" fill="#E2E8F0"/>
+      <rect x="34" y="52" width="46" height="8" rx="4" fill="${f}b)"/><rect x="52" y="66" width="52" height="8" rx="4" fill="${f}c)"/>
+      <rect x="44" y="80" width="38" height="8" rx="4" fill="${f}v)"/><rect x="76" y="94" width="48" height="8" rx="4" fill="${f}m)"/>
+      <circle cx="132" cy="28" r="15" fill="${f}m)"/><path d="M125 28l5 5 9-10" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    digital: `${piso}<g filter="${f}s)">
+      <path d="M58 30a16 16 0 0 1 31-6 13 13 0 0 1 19 12 11 11 0 0 1-2 22H60a14 14 0 0 1-2-28z" fill="${f}c)"/>${brillo(80, 26, 14, 3.5)}
+      <path d="M82 54V38m-6 6 6-6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="34" y="66" width="92" height="56" rx="8" fill="${f}d)"/><rect x="40" y="72" width="80" height="44" rx="4" fill="#1E293B"/>
+      <rect x="46" y="80" width="26" height="4" rx="2" fill="#A78BFA"/><rect x="76" y="80" width="18" height="4" rx="2" fill="#67E8F9"/>
+      <rect x="52" y="89" width="34" height="4" rx="2" fill="#60A5FA"/><rect x="52" y="98" width="22" height="4" rx="2" fill="#6EE7B7"/><rect x="46" y="107" width="30" height="4" rx="2" fill="#A78BFA"/>
+      <path d="M22 122h116l-8 10H30z" fill="${f}w)"/></g>`,
+    procesos: `${piso}<g stroke="#94A3B8" stroke-width="3" fill="none" stroke-dasharray="5 5"><path d="M48 52h28M98 52q22 0 22 26M120 98H58"/></g>
+      <g filter="${f}s)">
+      <rect x="16" y="32" width="40" height="40" rx="11" fill="${f}b)"/>${brillo(32, 38, 10, 3)}
+      <rect x="76" y="32" width="40" height="40" rx="11" fill="${f}c)"/>${brillo(92, 38, 10, 3)}
+      <rect x="104" y="80" width="40" height="40" rx="11" fill="${f}m)"/>${brillo(120, 86, 10, 3)}
+      <rect x="22" y="80" width="40" height="40" rx="11" fill="${f}v)"/>${brillo(38, 86, 10, 3)}
+      <path d="M28 52h16M36 44v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="96" cy="52" r="7" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M116 100l4 4 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M34 100h16M42 92l8 8-8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    nube: `<g filter="${f}s)"><path d="M40 92a22 22 0 0 1 4-44 30 30 0 0 1 56-8 22 22 0 0 1 24 30 16 16 0 0 1-4 22z" fill="${f}v)"/>${brillo(78, 34, 18, 4)}
+      <path d="M80 82V54m-10 10 10-10 10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    chat: `<g filter="${f}s)"><path d="M28 30h104a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H70l-24 20v-20H28a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14z" fill="${f}v)"/>${brillo(76, 36, 30, 4)}
+      <circle cx="56" cy="64" r="7" fill="#fff"/><circle cx="80" cy="64" r="7" fill="#fff"/><circle cx="104" cy="64" r="7" fill="#fff"/></g>`,
+  };
+  return `<svg class="ilu3d" viewBox="0 0 160 140" aria-hidden="true">${defs}${dib[tipo] || ''}</svg>`;
+}

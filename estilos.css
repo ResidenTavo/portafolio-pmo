@@ -481,6 +481,24 @@ a.proyecto.inclinada { transition: transform .12s linear, box-shadow .3s ease, b
   .planta.p1 { left: -4%; width: 84px; }
 }
 
+
+/* Íconos 3D e IA como diferencial */
+.ilu3d { display: block; width: 100%; height: auto; overflow: visible; }
+.f-3d > div { animation: vaiven 6s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0ms) * -2); }
+.i-chip { right: 0; top: 4%; width: 130px; }
+.i-robot { left: 0; top: 40%; width: 130px; }
+.i-chat { right: 1%; top: 44%; width: 96px; }
+.mas-ia { font-style: normal; font-family: var(--display, inherit); font-weight: 800; font-size: .8em; letter-spacing: -.02em; background: linear-gradient(90deg, #7C3AED, #2563EB); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.servicio { position: relative; text-align: center; }
+.servicio-ilu { height: 150px; display: grid; place-items: center; margin: 4px 0 12px; border-radius: 14px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--acento) 14%, #fff), transparent 70%); }
+.servicio-ilu .ilu3d { width: 150px; transition: transform .5s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .servicio:hover .servicio-ilu .ilu3d { transform: translateY(-8px) scale(1.05); } }
+.servicio h3 { text-transform: uppercase; font-size: 16px; letter-spacing: .01em; }
+.servicio.ia { background: linear-gradient(180deg, #F3EEFF, #fff 60%); border-color: #C4B5FD; box-shadow: 0 0 0 1px #C4B5FD, 0 22px 48px rgba(124,58,237,.20); }
+.servicio.ia h3 { color: #6D28D9; }
+.servicio .cinta.mono { position: absolute; top: 12px; right: 12px; z-index: 1; font-size: 10px; padding: 5px 10px; border-radius: 99px; color: #fff; background: linear-gradient(90deg, #7C3AED, #4F46E5); box-shadow: 0 6px 16px rgba(124,58,237,.35); }
+@media (max-width: 560px) { .i-chip { width: 96px; right: -2%; } .i-robot { width: 92px; left: -2%; top: 46%; } .i-chat { width: 70px; right: -1%; top: 52%; } }
+
 /* Qué hago */
 .servicios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1000px) { .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
