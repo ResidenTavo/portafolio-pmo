@@ -13,6 +13,18 @@ const PROYECTOS = [
     url: '/proyectos/orbit',
     destacado: true,
   },
+  {
+    id: 'pmp',
+    nombre: 'Estudio PMP',
+    estado: 'Abierto',
+    tipo: 'Material de estudio',
+    resumen: 'Mi preparación para el examen PMP con el <b>PMBOK 8</b>: 65 fichas por tema, 81 preguntas situacionales con explicación y un examen con reloj.',
+    resultado: 'Puedes usarlo tú también: tu avance se guarda en tu navegador.',
+    etiquetas: ['PMBOK 8', 'Examen PMP', 'Preguntas situacionales', 'Aprendizaje continuo'],
+    portada: '/vistas/pmp.jpg',
+    url: '/proyectos/pmp',
+    destacado: false,
+  },
 ];
 
 function tarjetaProyecto(p, i = 0) {

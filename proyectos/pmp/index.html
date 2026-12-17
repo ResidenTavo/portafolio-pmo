@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio PMP · PMBOK 8 · Gustavo Copara</title>
+<meta name="description" content="Material de estudio para el examen PMP basado en la Guía del PMBOK 8ª edición: fichas por tema, banco de 81 preguntas situacionales y examen con reloj. Creado por Gustavo Copara.">
+<meta property="og:title" content="Estudio PMP con el PMBOK 8 · Gustavo Copara">
+<meta property="og:description" content="Fichas por tema, 81 preguntas situacionales y examen con reloj para preparar el PMP con la 8ª edición.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gustavocopara.vercel.app/proyectos/pmp">
+<meta property="og:image" content="https://gustavocopara.vercel.app/vistas/pmp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilos.css">
+<link rel="stylesheet" href="/proyectos/pmp/estudio.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="morado">
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a href="/" class="marca" aria-label="Gustavo Copara, inicio">
+      <svg class="hito" viewBox="0 0 40 40" aria-hidden="true"><rect class="borde" x="8" y="8" width="24" height="24" rx="3" transform="rotate(45 20 20)" fill="none" stroke="currentColor" stroke-width="3.2"/><rect class="brillo" x="15" y="15" width="10" height="10" rx="1.5" fill="none" stroke="#2563EB" stroke-width="1.5"/><rect class="nucleo" x="15" y="15" width="10" height="10" rx="1.5" fill="#2563EB"/></svg>
+      <span>Gustavo Copara<small>Project Manager</small></span>
+    </a>
+    <ul>
+      <li><a href="/">Sobre mí</a></li>
+      <li><a href="/proyectos" aria-current="page">Proyectos</a></li>
+      <li><a href="#conceptos" data-ir="conceptos">Conceptos</a></li>
+      <li><a href="#practica" data-ir="practica">Práctica</a></li>
+      <li><a href="#examen" data-ir="examen">Examen con reloj</a></li>
+    </ul>
+    <a href="/#contacto" class="btn">Conversemos</a>
+  </div>
+</nav>
+
+<header class="pm-cab">
+  <div class="wrap">
+    <div class="pm-miga"><a href="/">Gustavo Copara</a> / <a href="/proyectos">Proyectos</a> / Estudio PMP</div>
+    <h1>Estudio PMP con el <span class="serif">PMBOK 8</span></h1>
+    <p>Lo construí para preparar mi examen PMP. Tiene fichas por tema con preguntas de comprobación, un banco de preguntas situacionales y un examen con reloj al ritmo del examen real.</p>
+    <div class="pm-datos">
+      <div><strong id="dias">–</strong><span>días a mi examen (10 de enero de 2027)</span></div>
+      <div><strong id="nFichas">–</strong><span>fichas en 16 temas</span></div>
+      <div><strong id="nBanco">–</strong><span>preguntas situacionales</span></div>
+      <div><strong id="acierto">–</strong><span>tu acierto en este navegador</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap pm-main">
+  <div class="pm-tabs" role="tablist" aria-label="Secciones del estudio">
+    <button role="tab" id="t-conceptos" aria-controls="v-conceptos" aria-selected="true" data-v="conceptos">Conceptos</button>
+    <button role="tab" id="t-practica" aria-controls="v-practica" aria-selected="false" data-v="practica" tabindex="-1">Práctica</button>
+    <button role="tab" id="t-examen" aria-controls="v-examen" aria-selected="false" data-v="examen" tabindex="-1">Examen con reloj</button>
+  </div>
+
+  <section class="pm-vista on" id="v-conceptos" role="tabpanel" aria-labelledby="t-conceptos">
+    <div class="pm-grid">
+      <nav class="pm-temas" id="temas" aria-label="Temas"></nav>
+      <div id="fichas"></div>
+    </div>
+  </section>
+
+  <section class="pm-vista" id="v-practica" role="tabpanel" aria-labelledby="t-practica" hidden>
+    <div class="pm-barra">
+      <label>Tema<select id="pTema"></select></label>
+      <label>Cantidad<input type="number" id="pCant" min="1" max="81" value="10"></label>
+      <label>Orden<select id="pOrden"><option value="azar">Al azar</option><option value="orden">En orden</option></select></label>
+      <button class="btn btn-morado" id="pIr">Empezar práctica</button>
+      <span class="pm-nota" id="pDisp"></span>
+    </div>
+    <div id="practica"><div class="pm-tarjeta pm-vacio">Elige un tema y pulsa “Empezar práctica”. Verás la respuesta correcta y la explicación después de cada pregunta.</div></div>
+  </section>
+
+  <section class="pm-vista" id="v-examen" role="tabpanel" aria-labelledby="t-examen" hidden>
+    <div id="examen"></div>
+  </section>
+
+  <aside class="pm-acerca">
+    <h2>Sobre este material</h2>
+    <ul>
+      <li>Los resúmenes y las preguntas están escritos con palabras propias a partir de la Guía del PMBOK 8ª edición en español; no son citas del libro.</li>
+      <li>Los datos marcados con ◆ (fórmula de canales, PERT beta, rangos de estimación, Monte Carlo, suavizado, PMO de control, regla de los siete) vienen de la práctica habitual del examen y de ediciones anteriores, no del texto de la 8ª edición.</li>
+      <li>El ritmo del examen con reloj toma como referencia 230 minutos para 180 preguntas. Confirma el formato vigente en <a href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener">pmi.org</a>.</li>
+      <li>Tu avance y tus puntajes se guardan solo en este navegador.</li>
+    </ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="anio"></span> Gustavo Copara · Project Manager</span><span><a href="/proyectos">Proyectos</a> · <a href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">LinkedIn</a></span></div>
+</footer>
+
+<script src="/proyectos/pmp/contenido.js"></script>
+<script src="/proyectos/pmp/estudio.js"></script>
+<script src="/animaciones.js"></script>
+</body>
+</html>
