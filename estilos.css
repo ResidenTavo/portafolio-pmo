@@ -603,3 +603,30 @@ body.morado .ficha-lugar b { color: #0E7A5F; }
   .lila-datos div { align-self: start; }
   .lila-datos span { font-size: 13px; }
 }
+
+/* ======================= Fondo animado ======================= */
+.fondo-vivo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.lila > .wrap, .lila > :not(.fondo-vivo), .contacto > .wrap { position: relative; z-index: 1; }
+.fondo-vivo i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; animation: deriva 26s ease-in-out infinite alternate; }
+.fondo-vivo i:nth-child(1) { width: 520px; height: 520px; left: -8%; top: 8%; background: var(--p-fondo3); }
+.fondo-vivo i:nth-child(2) { width: 440px; height: 440px; right: 4%; top: -10%; background: rgb(var(--p-ac-rgb) / .38); animation-duration: 32s; animation-delay: -8s; }
+.fondo-vivo i:nth-child(3) { width: 560px; height: 560px; right: -10%; bottom: -20%; background: #9FD3C4; animation-duration: 38s; animation-delay: -14s; }
+.fondo-vivo i:nth-child(4) { width: 320px; height: 320px; left: 38%; top: 40%; background: rgb(var(--p-osc-rgb) / .14); animation-duration: 30s; animation-delay: -20s; }
+.fondo-malla { position: absolute; inset: -40px; background-image: radial-gradient(rgb(var(--p-osc-rgb) / .16) 1.2px, transparent 1.3px); background-size: 28px 28px; animation: malla 40s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%); }
+@keyframes deriva {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, -40px) scale(1.08); }
+  66% { transform: translate(-40px, 50px) scale(.94); }
+  100% { transform: translate(30px, 20px) scale(1.04); }
+}
+@keyframes malla { to { transform: translate(28px, 28px); } }
+/* En la banda oscura de contacto: brillos coral y menta sobre azul */
+.contacto { position: relative; overflow: hidden; }
+.contacto .fondo-vivo i { opacity: .5; }
+.contacto .fondo-vivo i:nth-child(1) { background: #1C5A78; }
+.contacto .fondo-vivo i:nth-child(3) { background: #2F8C7A; }
+.contacto .fondo-vivo i:nth-child(4) { background: rgb(var(--p-ac-rgb) / .5); }
+.contacto .fondo-malla { background-image: radial-gradient(rgb(255 255 255 / .10) 1.2px, transparent 1.3px); }
+@media (max-width: 560px) { .fondo-vivo i { filter: blur(50px); transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .fondo-vivo i, .fondo-malla { animation: none; } }
