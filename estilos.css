@@ -558,10 +558,10 @@ body.morado .franja span::after { background: var(--p-ac); }
 body.morado .papel { background: var(--p-papel); }
 body.morado .papel::before { background: rgb(var(--p-ac-rgb) / .35) !important; }
 
-/* Paleta del sitio: menta · azul petróleo · coral */
-body.morado { --p-osc: #002941; --p-osc2: #001B2C; --p-med: #0B3F5C; --p-med2: #1C5A78; --p-med3: #0E4766; --p-osc-rgb: 0 41 65;
-  --p-ac: #FD6E6E; --p-ac2: #FE9090; --p-ac3: #FEA3A3; --p-ac-os: #D94B4B; --p-ac-sv: #FFB8B8; --p-ac-fondo: #FFE4E4; --p-ac-fondo2: #FFF3F3; --p-ac-rgb: 253 110 110; --p-ac-txt: #D63F45;
-  --p-fondo: #CFE8E1; --p-fondo-cl: #E9F5F1; --p-fondo2: #DDEFE9; --p-fondo3: #BFE0D6; --p-fondo4: #EEF7F4; --p-papel: #F7FCFA; --p-borde: #B9DCD2; --p-borde2: #A6D2C6; --p-linea: #7FBFAE; }
+/* Paleta del sitio: marino · crema · dorado */
+body.morado { --p-osc: #172D4D; --p-osc2: #0F2038; --p-med: #24426B; --p-med2: #3A5F8F; --p-med3: #2A4A73; --p-osc-rgb: 23 45 77;
+  --p-ac: #B58A45; --p-ac2: #D4AE6E; --p-ac3: #D9B977; --p-ac-os: #8E6A2F; --p-ac-sv: #E9CF9B; --p-ac-fondo: #F5EBD6; --p-ac-fondo2: #FAF4E6; --p-ac-rgb: 181 138 69; --p-ac-txt: #9A7436;
+  --p-fondo: #F4F1EA; --p-fondo-cl: #F8F6F1; --p-fondo2: #EFE9DD; --p-fondo3: #EAE3D3; --p-fondo4: #F8F5EE; --p-papel: #FFFDF8; --p-borde: #E6DFD0; --p-borde2: #D9CBB0; --p-linea: #CDB892; }
 .lila-lineas path { stroke: var(--p-linea); }
 
 /* ======================= Pulido final ======================= */
@@ -610,7 +610,7 @@ body.morado .ficha-lugar b { color: #0E7A5F; }
 .fondo-vivo i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; animation: deriva 26s ease-in-out infinite alternate; }
 .fondo-vivo i:nth-child(1) { width: 520px; height: 520px; left: -8%; top: 8%; background: var(--p-fondo3); }
 .fondo-vivo i:nth-child(2) { width: 440px; height: 440px; right: 4%; top: -10%; background: rgb(var(--p-ac-rgb) / .38); animation-duration: 32s; animation-delay: -8s; }
-.fondo-vivo i:nth-child(3) { width: 560px; height: 560px; right: -10%; bottom: -20%; background: #9FD3C4; animation-duration: 38s; animation-delay: -14s; }
+.fondo-vivo i:nth-child(3) { width: 560px; height: 560px; right: -10%; bottom: -20%; background: rgb(var(--p-ac-rgb) / .22); animation-duration: 38s; animation-delay: -14s; }
 .fondo-vivo i:nth-child(4) { width: 320px; height: 320px; left: 38%; top: 40%; background: rgb(var(--p-osc-rgb) / .14); animation-duration: 30s; animation-delay: -20s; }
 .fondo-malla { position: absolute; inset: -40px; background-image: radial-gradient(rgb(var(--p-osc-rgb) / .16) 1.2px, transparent 1.3px); background-size: 28px 28px; animation: malla 40s linear infinite;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 70% 45%, #000 20%, transparent 75%); }
@@ -624,8 +624,8 @@ body.morado .ficha-lugar b { color: #0E7A5F; }
 /* En la banda oscura de contacto: brillos coral y menta sobre azul */
 .contacto { position: relative; overflow: hidden; }
 .contacto .fondo-vivo i { opacity: .5; }
-.contacto .fondo-vivo i:nth-child(1) { background: #1C5A78; }
-.contacto .fondo-vivo i:nth-child(3) { background: #2F8C7A; }
+.contacto .fondo-vivo i:nth-child(1) { background: var(--p-med2); }
+.contacto .fondo-vivo i:nth-child(3) { background: var(--p-med); }
 .contacto .fondo-vivo i:nth-child(4) { background: rgb(var(--p-ac-rgb) / .5); }
 .contacto .fondo-malla { background-image: radial-gradient(rgb(255 255 255 / .10) 1.2px, transparent 1.3px); }
 @media (max-width: 560px) { .fondo-vivo i { filter: blur(50px); transform: scale(.6); } }
