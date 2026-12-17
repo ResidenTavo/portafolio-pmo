@@ -558,11 +558,48 @@ body.morado .franja span::after { background: var(--p-ac); }
 body.morado .papel { background: var(--p-papel); }
 body.morado .papel::before { background: rgb(var(--p-ac-rgb) / .35) !important; }
 
-/* Variables de paleta. A: marino · crema · dorado (por defecto). B: menta · azul petróleo · coral (?paleta=b) */
-body.morado { --p-osc: #172D4D; --p-osc2: #0F2038; --p-med: #24426B; --p-med2: #3A5F8F; --p-med3: #2A4A73; --p-osc-rgb: 23 45 77;
-  --p-ac: #B58A45; --p-ac2: #D4AE6E; --p-ac3: #D9B977; --p-ac-os: #8E6A2F; --p-ac-sv: #E9CF9B; --p-ac-fondo: #F5EBD6; --p-ac-fondo2: #FAF4E6; --p-ac-rgb: 181 138 69; --p-ac-txt: #9A7436;
-  --p-fondo: #F4F1EA; --p-fondo-cl: #F8F6F1; --p-fondo2: #EFE9DD; --p-fondo3: #EAE3D3; --p-fondo4: #F8F5EE; --p-papel: #FFFDF8; --p-borde: #E6DFD0; --p-borde2: #D9CBB0; --p-linea: #CDB892; }
-body.morado.paleta-b { --p-osc: #002941; --p-osc2: #001B2C; --p-med: #0B3F5C; --p-med2: #1C5A78; --p-med3: #0E4766; --p-osc-rgb: 0 41 65;
+/* Paleta del sitio: menta · azul petróleo · coral */
+body.morado { --p-osc: #002941; --p-osc2: #001B2C; --p-med: #0B3F5C; --p-med2: #1C5A78; --p-med3: #0E4766; --p-osc-rgb: 0 41 65;
   --p-ac: #FD6E6E; --p-ac2: #FE9090; --p-ac3: #FEA3A3; --p-ac-os: #D94B4B; --p-ac-sv: #FFB8B8; --p-ac-fondo: #FFE4E4; --p-ac-fondo2: #FFF3F3; --p-ac-rgb: 253 110 110; --p-ac-txt: #D63F45;
   --p-fondo: #CFE8E1; --p-fondo-cl: #E9F5F1; --p-fondo2: #DDEFE9; --p-fondo3: #BFE0D6; --p-fondo4: #EEF7F4; --p-papel: #F7FCFA; --p-borde: #B9DCD2; --p-borde2: #A6D2C6; --p-linea: #7FBFAE; }
-.lila-lineas path { stroke: var(--p-linea, #CDB892); }
+.lila-lineas path { stroke: var(--p-linea); }
+
+/* ======================= Pulido final ======================= */
+/* Etiquetas: minúsculas, sin espaciado de mayúsculas */
+body.morado .mono, body.morado .marca small, body.morado .estado-p, body.morado .proyecto.pronto .portada span, body.morado .linea-tiempo .cuando { text-transform: none; letter-spacing: .01em; }
+body.morado .marca small { font-family: var(--cuerpo, inherit); font-size: 11.5px; color: var(--suave); }
+body.morado .capitulo .num { font-family: var(--cuerpo, inherit); font-weight: 600; font-size: 14px; letter-spacing: 0; }
+/* Inicio: aire bajo la barra fija */
+.lila { padding-top: 132px; }
+.pastilla { font-size: 13px; font-weight: 500; padding: 7px 16px 7px 12px; }
+.lila-sub { max-width: 34em; }
+.lila-datos span { font-size: 14px; }
+/* Servicios: títulos en tipo oración y ritmo uniforme */
+.servicio h3 { text-transform: none; font-size: 19px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; margin: 6px 0 10px; }
+.servicio p { font-size: 15px; line-height: 1.6; max-width: 30ch; margin-inline: auto; }
+body.morado .servicio .cinta.mono { font-family: var(--cuerpo, inherit); font-size: 11.5px; font-weight: 600; letter-spacing: 0; padding: 5px 11px; }
+@media (hover: hover) and (pointer: fine) {
+  body.morado .servicio { transition: border-color .3s, box-shadow .3s; }
+  body.morado .servicio:not(.ia):hover { border-color: var(--p-borde2); box-shadow: 0 18px 40px rgb(var(--p-osc-rgb) / .12); }
+}
+/* Formación: tarjetas a su propia altura */
+.formacion { align-items: start; }
+@media (min-width: 861px) { .formacion > div:last-child { position: sticky; top: 96px; } }
+.formacion > div > .mono { font-size: 13px; color: var(--p-ac-txt); font-family: var(--cuerpo, inherit); font-weight: 600; }
+.formacion li span { letter-spacing: 0; }
+/* Botones: estado de pulsado */
+.btn { transition: background .2s, border-color .2s, color .2s, transform .15s; }
+.btn:active { transform: translateY(1px); }
+/* Contacto */
+body.morado .contacto > .wrap .mono, body.morado .ficha-banda .mono { font-family: var(--cuerpo, inherit); font-weight: 600; font-size: 13px; }
+body.morado .ficha-lugar b { color: #0E7A5F; }
+/* Móvil */
+@media (max-width: 560px) {
+  .lila { padding-top: 104px; }
+  .lila-escena { height: 300px; }
+  .servicio-ilu { height: 118px; }
+  .servicio-ilu .ilu3d { width: 118px; }
+  .servicio h3 { font-size: 18px; }
+  .lila-datos div { align-self: start; }
+  .lila-datos span { font-size: 13px; }
+}

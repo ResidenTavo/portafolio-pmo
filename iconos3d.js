@@ -81,8 +81,8 @@ function ilu3d(tipo) {
   const svg = `<svg class="ilu3d" viewBox="0 0 160 140" aria-hidden="true">${defs}${dib[tipo] || ''}</svg>`;
   return ILU3D_B() ? ILU3D_MAPA.reduce((t, [a, b]) => t.split(a).join(b), svg) : svg;
 }
-// Paleta B (menta · azul petróleo · coral): se activa con ?paleta=b
-const ILU3D_B = () => document.body && document.body.classList.contains('paleta-b');
+// Paleta del sitio (menta · azul petróleo · coral): recolorea los íconos
+const ILU3D_B = () => true;
 const ILU3D_MAPA = [['#3A5F8F', '#1C5A78'], ['#172D4D', '#002941'], ['#24426B', '#0B3F5C'], ['#0B1A2E', '#001B2C'], ['#4A6E9C', '#2C6A88'], ['#ECE6D8', '#DDEFE9'],
   ['#2A3F5C', '#0E3550'], ['#0F1B2D', '#001B2C'], ['#D9B977', '#FE9A9A'], ['#B58A45', '#FD6E6E'], ['#8FA7C4', '#8CC9B9'], ['#EBD3A3', '#FFC9C9'], ['#7E5E2A', '#D94B4B'],
   ['#D4AE6E', '#FE8C8C'], ['#C9B48C', '#8CC9B9'], ['#9FB4CF', '#8CC9B9'], ['#E9CF9B', '#FFB8B8'], ['#DCD2BE', '#BFE0D6'], ['#F4F1EA', '#E9F5F1']];
