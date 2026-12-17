@@ -4,7 +4,7 @@ const PROYECTOS = [
   {
     id: 'orbit',
     nombre: 'Orbit',
-    estado: 'Demo en vivo',
+    estado: 'Demo guiada',
     tipo: 'Herramienta propia',
     resumen: 'Tracker de portafolio de proyectos: priorización, Business Case, plan vs. real, carga de horas y documentación por fase en <b>una sola fuente de verdad</b>.',
     resultado: 'Diez módulos que reemplazan hojas de cálculo, correos y reportes manuales.',
@@ -27,6 +27,47 @@ function tarjetaProyecto(p, i = 0) {
       <span class="ir">Ver el proyecto <span class="flecha" aria-hidden="true">→</span></span>
     </div>
   </a>`;
+}
+
+// Casos reales: problema, qué hice y resultado. Sin montos ni datos internos.
+const CASOS = [
+  {
+    ilu: 'pmo', sector: 'Retail · Multi Top S.A.C.', titulo: 'PMO desde cero',
+    cifra: '25', cifraTxt: 'proyectos en portafolio · 17 cerrados por año',
+    problema: 'La empresa no tenía una PMO: los proyectos estratégicos avanzaban sin una priorización ni un seguimiento comunes.',
+    hice: 'Implementé la PMO, prioricé el portafolio con business cases y llevé el avance a un Comité de Portafolio mensual ante 5 gerencias.',
+    resultado: '25 proyectos gestionados en un solo portafolio y 17 cerrados por año.',
+  },
+  {
+    ilu: 'telefono', sector: 'Retail · Operaciones de almacén', titulo: 'Almacenes con equipos móviles',
+    cifra: '−50 %', cifraTxt: 'en tiempo de respuesta',
+    problema: 'Los operarios de almacén trabajaban sin herramientas móviles, lo que alargaba los tiempos de respuesta.',
+    hice: 'Lideré la implementación de equipos móviles para 100 operarios de almacén.',
+    resultado: '100 operarios con equipos móviles y 50 % menos tiempo de respuesta.',
+  },
+  {
+    ilu: 'procesos', sector: 'Sector público · Proyecto Especial Legado (MTC)', titulo: 'Centros de vacunación',
+    cifra: '+150 %', cifraTxt: 'de disponibilidad de atención',
+    problema: 'Centros de vacunación con más de 30,000 atenciones mensuales necesitaban atender a más personas.',
+    hice: 'Definí KPIs operativos y rediseñé los layouts de atención junto al equipo de soporte logístico.',
+    resultado: '150 % más disponibilidad de atención.',
+  },
+];
+
+function tarjetaCaso(c, i = 0) {
+  return `<article class="caso rev" style="--d:${i * 80}ms">
+    <div class="caso-cab"><div class="caso-ilu">${typeof ilu3d === 'function' ? ilu3d(c.ilu) : ''}</div>
+      <div><strong>${c.cifra}</strong><span>${c.cifraTxt}</span></div></div>
+    <div class="caso-cuerpo">
+      <span class="caso-sector">${c.sector}</span>
+      <h3>${c.titulo}</h3>
+      <dl>
+        <dt>Problema</dt><dd>${c.problema}</dd>
+        <dt>Qué hice</dt><dd>${c.hice}</dd>
+        <dt>Resultado</dt><dd><b>${c.resultado}</b></dd>
+      </dl>
+    </div>
+  </article>`;
 }
 
 // Espacio que anuncia el siguiente proyecto mientras la galería crece.

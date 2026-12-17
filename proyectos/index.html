@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyectos · Gustavo Copara</title>
-<meta name="description" content="Proyectos y herramientas de gestión de Gustavo Copara, Project Manager: casos reales y demos que puedes recorrer.">
+<meta name="description" content="Proyectos y herramientas de gestión de Gustavo Copara, Project Manager: casos reales con problema, solución y resultado, y una demo guiada de Orbit.">
 <meta property="og:title" content="Proyectos · Gustavo Copara">
-<meta property="og:description" content="Herramientas y casos de gestión de portafolio, procesos y datos, con demos que puedes recorrer.">
+<meta property="og:description" content="Herramientas y casos de gestión de portafolio, procesos y datos, con una demo guiada de Orbit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gustavocopara.vercel.app/proyectos">
 <meta property="og:image" content="https://gustavocopara.vercel.app/og/portal.png">
@@ -20,7 +20,7 @@
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="morado">
 
 <nav class="top" id="nav">
   <div class="wrap">
@@ -48,7 +48,9 @@
 
 <section>
   <div class="wrap">
-    <div class="proyectos" id="galeria"></div>
+    <div class="proyectos solo" id="galeria"></div>
+    <h2 class="sub-galeria rev">Casos reales</h2>
+    <div class="casos" id="casos"></div>
   </div>
 </section>
 
@@ -59,6 +61,7 @@
     <p>Si buscas un Project Manager que conecte la estrategia con la ejecución y la respalde con datos, conversemos.</p>
     <div class="acciones">
       <a class="btn luz" href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">Escríbeme en LinkedIn <span class="flecha" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://wa.me/51998294741?text=Hola%20Gustavo%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn" href="mailto:gustavocopara@gmail.com">gustavocopara@gmail.com</a>
     </div>
   </div>
@@ -68,10 +71,12 @@
   <div class="wrap"><span>© <span id="anio"></span> Gustavo Copara · Project Manager</span><span><a href="/proyectos">Proyectos</a> · <a href="https://www.linkedin.com/in/gustavo-copara" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </footer>
 
+<script src="/iconos3d.js"></script>
 <script src="/proyectos/datos.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
-$('#galeria').innerHTML = [...PROYECTOS.map(tarjetaProyecto), tarjetaProxima(PROYECTOS.length)].join('');
+$('#galeria').innerHTML = PROYECTOS.map(tarjetaProyecto).join('');
+$('#casos').innerHTML = CASOS.map(tarjetaCaso).join('');
 $('#anio').textContent = new Date().getFullYear();
 </script>
 <script src="/animaciones.js"></script>

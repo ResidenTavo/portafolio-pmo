@@ -63,6 +63,21 @@ function ilu3d(tipo) {
       <rect x="52" y="63" width="34" height="5" rx="2.5" fill="#D4AE6E"/><rect x="36" y="74" width="22" height="5" rx="2.5" fill="#9FB4CF"/>
       <rect x="96" y="46" width="28" height="22" rx="6" fill="${f}v)"/><path d="M106 52l-4 5 4 5M114 52l4 5-4 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M10 98h140l-10 14H20z" fill="${f}w)"/><rect x="62" y="98" width="36" height="4" rx="2" fill="#DCD2BE"/></g>`,
+    tablero: `<g filter="${f}s)">
+      <rect x="12" y="20" width="136" height="100" rx="12" fill="${f}vo)"/>
+      <rect x="12" y="14" width="136" height="100" rx="12" fill="${f}w)"/>
+      <path d="M24 14h112a12 12 0 0 1 12 12v8H12v-8a12 12 0 0 1 12-12z" fill="${f}v)"/>
+      <circle cx="25" cy="24" r="3" fill="#D4AE6E"/><circle cx="35" cy="24" r="3" fill="#fff" opacity=".55"/><rect x="96" y="21" width="40" height="6" rx="3" fill="#fff" opacity=".35"/>
+      <g stroke="#E6DFD0" stroke-width="1.2"><path d="M52 40v66M76 40v66M100 40v66M124 40v66"/></g>
+      <g fill="#DCD2BE"><rect x="20" y="45" width="24" height="6" rx="3"/><rect x="20" y="61" width="20" height="6" rx="3"/><rect x="20" y="77" width="24" height="6" rx="3"/><rect x="20" y="93" width="18" height="6" rx="3"/></g>
+      <rect x="52" y="43" width="40" height="10" rx="5" fill="${f}v)"/>
+      <rect x="66" y="59" width="46" height="10" rx="5" fill="${f}c)"/>
+      <rect x="84" y="75" width="36" height="10" rx="5" fill="${f}b)"/>
+      <rect x="104" y="91" width="22" height="10" rx="5" fill="${f}m)"/>
+      <path d="M96 38v72" stroke="#B58A45" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="128" y="88" width="14" height="14" rx="2.5" transform="rotate(45 135 95)" fill="${f}o)"/>
+      ${brillo(80, 40, 40, 2.5)}
+      <circle cx="140" cy="16" r="12" fill="${f}o)"/><path d="M134 16l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
     telefono: `<g filter="${f}s)"><rect x="52" y="8" width="58" height="116" rx="12" fill="${f}d)"/><rect x="57" y="14" width="48" height="104" rx="8" fill="#F4F1EA"/>
       <rect x="62" y="22" width="38" height="28" rx="5" fill="${f}v)"/><circle cx="72" cy="32" r="4" fill="#fff" opacity=".8"/><path d="M64 46l9-8 7 5 6-4 12 7" stroke="#fff" stroke-width="2" fill="none"/>
       <rect x="62" y="56" width="38" height="5" rx="2.5" fill="#C9B48C"/><rect x="62" y="65" width="26" height="5" rx="2.5" fill="#DCD2BE"/>

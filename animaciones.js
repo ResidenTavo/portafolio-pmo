@@ -44,11 +44,31 @@
     e.target.classList.add('on');
     e.target.querySelectorAll('[data-contar]').forEach(contar);
     obs.unobserve(e.target);
-  }), { threshold: .12, rootMargin: '0px 0px -60px 0px' });
+  }), { threshold: 0, rootMargin: '0px 0px 15% 0px' });
   document.querySelectorAll('.rev').forEach((el) => obs.observe(el));
 
   // Barra de progreso de lectura y navegación con borde
   const nav = document.getElementById('nav');
+
+  // Menú en celular: botón que despliega los enlaces de la barra
+  const lista = nav && nav.querySelector('ul');
+  if (lista) {
+    lista.id = lista.id || 'menu-principal';
+    const boton = document.createElement('button');
+    boton.className = 'menu-btn'; boton.type = 'button';
+    boton.setAttribute('aria-controls', lista.id); boton.setAttribute('aria-expanded', 'false');
+    boton.setAttribute('aria-label', 'Abrir menú');
+    boton.innerHTML = '<span></span><span></span><span></span>';
+    nav.querySelector('.wrap').append(boton);
+    const cerrar = () => { nav.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); boton.setAttribute('aria-label', 'Abrir menú'); };
+    boton.addEventListener('click', () => {
+      const abierto = nav.classList.toggle('abierto');
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    lista.addEventListener('click', (e) => { if (e.target.closest('a')) cerrar(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  }
   const barra = document.createElement('div');
   barra.className = 'progreso'; barra.setAttribute('aria-hidden', 'true');
   document.body.append(barra);
